@@ -39,3 +39,6 @@ Recortes y referencias de las imágenes aportadas por Marcos. Los nombres de los
 - `dist/assets/foes.webp` — `image_12c30c55-a5bb-4d45-afac-b1f6e3298e57_0.png`
 - `dist/assets/patrols.webp` — `image_3c7bee8b-7af2-4416-b2d0-0726a48f3c54_0.png`
 - `dist/assets/gandalf-world.webp` — `image_2be434ce-0472-4115-83e9-f4c342db14fe_0.png`
+
+- `dist/assets/hero-female.webp` y `dist/assets/residents.webp` — variantes de vestuario y silueta dibujadas a partir de la hoja de sprites del protagonista.
+- `dist/assets/app-192.png` y `dist/assets/app-512.png` — tamaños de instalación creados a partir del icono original.

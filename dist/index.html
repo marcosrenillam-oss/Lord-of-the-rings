@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#101812">
   <meta name="description" content="Un RPG retro de exploración y combate por turnos en la Tierra Media.">
   <link rel="icon" href="./assets/icon.webp">
+  <link rel="apple-touch-icon" href="./assets/app-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>Chronicles of Middle-earth</title>
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -13,14 +15,15 @@
   <main>
     <header class="masthead">
       <div class="brand"><img src="./assets/icon.webp" alt=""><div><span class="overline">THE LORD OF THE RINGS</span><h1>Chronicles of Middle-earth</h1></div></div>
-      <button id="full" class="quiet" type="button" aria-label="Pantalla completa">⛶ <span>Pantalla completa</span></button>
+      <div class="mast-actions"><button id="install" type="button" class="quiet" hidden>Instalar juego</button>
+      <button id="full" class="quiet" type="button" aria-label="Pantalla completa">⛶ <span>Pantalla completa</span></button></div>
     </header>
     <section id="frame" aria-label="Vista del juego">
       <div id="viewport" tabindex="0" aria-label="Juego. Usa W A S D para caminar y E para interactuar.">
         <canvas id="canvas" width="576" height="324"></canvas>
         <div id="hud" hidden>
           <div class="location"><span id="region"></span><strong id="area"></strong></div>
-          <div class="stats"><span>FRODO</span><meter id="hp" value="44" min="0" max="44"></meter><small id="hp-text"></small></div>
+          <div class="stats"><span id="traveler">FRODO</span><meter id="hp" value="44" min="0" max="44"></meter><small id="hp-text"></small></div>
           <div id="objective" class="objective"></div>
           <div id="prompt" class="prompt" hidden></div>
         </div>
@@ -43,5 +46,6 @@
     </div>
   </main>
   <script type="module" src="./game.js"></script>
+  <script type="module" src="./install.js"></script>
 </body>
 </html>

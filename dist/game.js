@@ -1,4 +1,4 @@
-import {TILE, VIEW, dirs, chapters, branches, regions, feats, foes, maps, parent, region, areaName} from './world.js';
+import {TILE, VIEW, ZOOM, dirs, chapters, branches, regions, feats, foes, maps, parent, region, areaName, canWalk, openGround, portalAt} from './world.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas');
@@ -18,13 +18,24 @@ function draw(id,...args) {
   const img=image(id);
   if(img.complete&&img.naturalWidth) ctx.drawImage(img,...args);
 }
-for (const id of ['title','hero','shire','bag-end','green-dragon','gandalf-world','patrols','foes']) image(id);
+const journeyFiles=['travel-parchment','title','hero','hero-female','residents','shire','bag-end','green-dragon','gandalf-world','gandalf','patrols','foes'];
+image('travel-parchment');
+function ready(id) {
+  const img=image(id);
+  if(img.complete)return Promise.resolve();
+  return new Promise(resolve=>{
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',resolve,{once:true});
+  });
+}
 
 const slots='middle-earth-chronicles-v1';
 const maxHp=44;
 let stored=load();
 let state=fresh();
-let screen='title';
+let screen='loading';
+let loading={title:'Preparando la Tierra Media',ratio:0};
+let chosenHero='frodo';
 let bagTab=0;
 let selectedRegion='shire';
 let dialogue=null;
@@ -38,18 +49,26 @@ let clock=0;
 let cam={x:0,y:0};
 const held = new Set();
 
+const adventurers={frodo:{name:'Frodo',art:'hero',type:'Hobbit'},mara:{name:'Mara',art:'hero-female',type:'Hobbit'}};
+const hero=()=>adventurers[state.hero]??adventurers.frodo;
 function fresh() {
-  return {map:'shire',x:16,y:5,dir:'w',hp:maxHp,supplies:3,tonics:1,coins:0,met:false,table:false,completed:[],visited:['shire'],weapon:0,cloak:false,healed:false,turns:0};
+  return {hero:'frodo',map:'shire',x:16,y:5,dir:'w',hp:maxHp,supplies:3,tonics:1,coins:0,met:false,table:false,completed:[],visited:['shire'],weapon:0,cloak:false,healed:false,turns:0};
 }
 function load() {
   try {
     const data=JSON.parse(localStorage.getItem(slots));
-    if(!data||!Object.hasOwn(maps,data.map)||!Array.isArray(data.completed)||!Array.isArray(data.visited)||!Object.hasOwn(dirs,data.dir)||maps[data.map].blocked[data.y]?.[data.x]!==false) return null;
-    return {...fresh(),...data};
+    if(!data||!Object.hasOwn(maps,data.map)||!Array.isArray(data.completed)||!Array.isArray(data.visited)||!Object.hasOwn(dirs,data.dir)) return null;
+    const migrated={...fresh(),...data};
+    if(data.terrainVersion!==2||!openGround(data.map,data.x,data.y)){
+      const [x,y,dir]=maps[data.map].spawn;
+      Object.assign(migrated,{x,y,dir});
+    }
+    return migrated;
   } catch { return null; }
 }
 function save() {
   try {
+    state.terrainVersion=2;
     localStorage.setItem(slots,JSON.stringify(state));
     stored=structuredClone(state);
     $('status').textContent='Partida guardada';
@@ -87,6 +106,7 @@ function updateHud() {
   $('region').textContent=region(state.map)?.[1];
   $('area').textContent=areaName(state.map);
   $('hp').value=state.hp;
+  $('traveler').textContent=hero().name.toUpperCase();
   $('hp-text').textContent=state.hp+'/'+maxHp;
   $('objective').textContent=objective();
   const person=nearby();
@@ -115,7 +135,7 @@ function battleUI() {
     menu==='skill'?[['guard','Defender'],['strike','Golpe firme'],['back','Volver']]:
     [['attack','Atacar'],['skill','Habilidades'],['inventory','Mochila'],['run','Retirarse']];
   return `<div class="battle-ui">${statBar(foes[battle.enemy][0],battle.hp,battle.max,'opponent')}
-    ${statBar('Frodo',state.hp,maxHp,'fighter')}
+    ${statBar(hero().name,state.hp,maxHp,'fighter')}
     <div class="battle-log" role="status">${battle.log}</div>
     <div class="commands">${battle.end?'<button class="menu-button" data-act="battle:finish">Continuar</button>':
     actions.map(([key,label])=>`<button class="menu-button" data-act="battle:${key}" ${(battle.busy||key==='provisions'&&!state.supplies||key==='tonic'&&!state.tonics)?'disabled':''}>${label}</button>`).join('')}</div>
@@ -133,7 +153,7 @@ function bagUI() {
     item('Lembas','Recupera 16 PV.','eat',state.supplies)+item('Tónico','Recupera 30 PV.','drink',state.tonics),
     item(state.weapon?'Dardo':'Espada corta',state.weapon?'Aumenta el daño cuerpo a cuerpo.':'Arma inicial de Frodo.')+item(state.cloak?'Capa élfica':'Capa de viaje',state.cloak?'Reduce el daño recibido.':'Una capa sencilla para el camino.'),
     state.completed.some(r=>branches.find(b=>b[0]===r))?state.completed.filter(r=>branches.some(b=>b[0]===r)).map(r=>item(region(r)[6],region(r)[1])).join(''):item('Sin reliquias','Completa rutas secundarias para encontrar recuerdos.'),
-    `<p>Frodo Bolsón · ${state.hp}/${maxHp} PV · ${state.coins} monedas · ${feats.filter(f=>state.completed.includes(f)).length}/8 hazañas</p>
+    `<p>${hero().name} · ${state.hp}/${maxHp} PV · ${state.coins} monedas · ${feats.filter(f=>state.completed.includes(f)).length}/8 hazañas</p>
     <div class="feats list">${feats.map(id=>`<div class="feat ${state.completed.includes(id)?'won':''}">${state.completed.includes(id)?'✓':'◇'} ${region(id)[6]??'La partida de la Comarca'}</div>`).join('')}</div>`
   ];
   return panel('Mochila',tabs+`<div class="list">${content[bagTab]}</div><div class="panel-footer"><button class="chip" data-act="title">Menú principal</button><button class="chip" data-act="save">Guardar</button></div>`);
@@ -154,8 +174,13 @@ function renderUI() {
   updateHud();
   let html='';
   if(screen==='title')html=titleHtml;
+  if(screen==='loading')html=`<div class="loading-panel" role="status"><span>TIERRA MEDIA</span><strong>${loading.title}</strong><progress max="1" value="${loading.ratio}" aria-label="Carga del juego"></progress></div>`;
+  if(screen==='choose'){
+    const cards=Object.entries(adventurers).map(([id,a])=>`<button class="hero-card ${id===chosenHero?'chosen':''}" aria-pressed="${id===chosenHero}" data-act="hero:${id}"><span class="hero-pose" style="--sprite:url('${file(a.art)}')"></span><strong>${a.name}</strong><small>${a.type}</small></button>`).join('');
+    html=panel('Elige a tu protagonista',`<div class="hero-cards">${cards}</div><div class="panel-footer"><button class="chip" data-act="start">Comenzar viaje</button></div>`,'selection');
+  }
   if(screen==='confirm')html=panel('Nueva aventura','<p>Empezar de nuevo sustituye la partida guardada.</p><div class="tabs"><button class="chip" data-act="confirm-new">Empezar de nuevo</button><button class="chip" data-act="close">Cancelar</button></div>');
-  if(screen==='help')html=panel('Controles','<div class="list"><p>WASD o flechas · camina por la cuadrícula.</p><p>E o Espacio · habla o examina.</p><p>Enter o Esc · abre la mochila.</p><p>M · consulta el atlas y viaja a destinos disponibles.</p><p>En combate puedes usar el ratón o las teclas 1, 2, 3 y 4.</p></div>');
+  if(screen==='help')html=panel('Controles','<div class="list"><p>WASD · camina por la cuadrícula.</p><p>E o Espacio · habla o examina.</p><p>Enter o Esc · abre la mochila.</p><p>M · consulta el atlas y viaja a destinos disponibles.</p><p>En combate puedes usar el ratón o las teclas 1, 2, 3 y 4.</p></div>');
   if(screen==='dialogue')html=`<button class="dialogue" data-act="dialogue">${dialogue.name==='Gandalf'?'<img alt="" src="./assets/gandalf.webp">':''}<span><strong>${dialogue.name}</strong>${dialogue.lines[dialogue.index]}</span><span class="next">E ▾</span></button>`;
   if(screen==='bag')html=bagUI();
   if(screen==='map')html=atlasUI();
@@ -163,7 +188,18 @@ function renderUI() {
   $('overlay').innerHTML=html;
   if(screen==='title')$('overlay').querySelector('[data-act=continue]').disabled=!stored;
 }
-function begin(data) {
+async function prepare(title,ids,minTime=580) {
+  held.clear();queued=null;
+  loading={title,ratio:0};
+  switchScreen('loading');
+  let done=0;
+  await Promise.all([
+    ...ids.map(async id=>{await ready(id);loading.ratio=++done/ids.length;renderUI();}),
+    new Promise(resolve=>setTimeout(resolve,minTime))
+  ]);
+}
+async function begin(data) {
+  await prepare('Tu viaje comienza', [data.map, 'hero', 'hero-female', 'residents']);
   state=data;step=null;warp=null;held.clear();
   $('fade').classList.remove('fading');
   snapCamera();
@@ -180,20 +216,29 @@ function nextLine() {
   dialogue=null;
   switchScreen('world');done?.();updateHud();
 }
-function nearby() {
+function inFront() {
   const [dx,dy]=dirs[state.dir];
-  const people=maps[state.map].people;
-  return people.find(p=>p.x===state.x+dx&&p.y===state.y+dy)
-    ??(state.map==='shire'&&state.x===16&&state.y===3?{name:'Bolsón Cerrado'}:null);
+  return [state.x+dx,state.y+dy];
+}
+function nearby() {
+  const [x,y]=inFront(),map=maps[state.map];
+  const gate=portalAt(map,x,y,state.dir);
+  const local=map.people.find(p=>p.x===x&&p.y===y);
+  if(local)return local;
+  if(gate&&available(gate))return {name:gate.name,gate};
+  const foe=patrol(map);
+  if(foe&&[[foe.x,foe.y],[foe.tx,foe.ty]].some(([px,py])=>px===x&&py===y))return {name:foes[foe.id][0],enemy:foe.id};
+  return null;
 }
 function interact() {
   const p=nearby();
   if(!p)return;
-  if(p.name==='Bolsón Cerrado'){transition(['bag-end',8,7,'w']);return;}
+  if(p.gate){transition(p.gate.target);return;}
+  if(p.enemy!=null){startFight(p.enemy);return;}
   if(p.name==='Gandalf'){
     if(state.met){converse(p.name,['Sigue el camino hacia el puente oriental. En Bree encontrarás refugio.']);return;}
     converse(p.name,[
-      'Frodo, el anillo que Bilbo dejó atrás ha despertado a un viejo enemigo.',
+      `${hero().name}, el anillo que Bilbo dejó atrás ha despertado a un viejo enemigo.`,
       'Sal de la Comarca por el puente oriental. Ve a Bree y sigue el camino hasta Rivendel.',
       'Lleva estas provisiones. Siempre puedes consultar el mapa con M.'
     ],()=>{state.met=true;state.supplies+=2;reward('shire');});
@@ -220,25 +265,47 @@ function interact() {
   const lines={
     Sam:'El camino de la colina lleva a Bolsón Cerrado. Gandalf te espera dentro.',
     Molinero:'La posadera ha encendido el fuego. El Dragón Verde queda justo al norte.',
+    Rosita:'Desde aquí, el sendero junto a la cerca llega al puente que sale hacia Bree.',
+    Merry:'Los vecinos están dejando comida bajo el árbol para la fiesta.',
+    Pippin:'Si el viaje se hace largo, guarda algo de lembas para la vuelta.',
+    Cebadilla:'Si vas a continuar hacia Rivendel, atraviesa Bree por el este. Un orco ronda la plaza.',
+    'Jinete de Rohan':'El terreno se abre al este de Edoras. Busca la salida al otro lado de los campos.',
+    'Guardia de Gondor':'Los caminos de la ciudad siguen las terrazas. Ten cuidado en el paso de arriba.',
+    'Mercader de Rhûn':'Los barcos llevan provisiones de un extremo del lago al otro.',
+    'Vigía de Umbar':'Desde la dársena se ve todo el puerto. Cuidado en los muelles al anochecer.',
     Escritorio:'Hay un mapa doblado entre las cartas de Bilbo.'
   };
-  converse(p.name,[lines[p.name]],()=>{
+  converse(p.name,[lines[p.name]??'Buen viaje.'],()=>{
     if(p.name==='Escritorio'&&!state.table){state.tonics++;state.table=true;save();}
   });
 }
+function available(gate) {
+  return !gate.requires||state.completed.includes(gate.requires);
+}
 function transition(target) {
-  if(!target||warp)return;
+  if(!target||warp||screen==='loading')return;
+  const [map]=target;
+  step=null;queued=null;held.clear();
+  if(parent(map)!==parent(state.map)){
+    void enterRegion(target);
+    return;
+  }
   warp={target,start:performance.now(),applied:false};
-  step=null;queued=null;
   $('fade').classList.add('fading');
+}
+function place([map,x,y,dir]) {
+  Object.assign(state,{map,x,y,dir});
+  if(!state.visited.includes(parent(map)))state.visited.push(parent(map));
+  image(map);snapCamera();updateHud();save();
+}
+async function enterRegion(target){
+  const [map]=target;
+  await prepare('Camino a '+region(map)[1],['travel-parchment',map],720);
+  place(target);switchScreen('world');
 }
 function updateWarp(now) {
   if(!warp.applied&&now-warp.start>=165) {
-    const [map,x,y,dir]=warp.target;
-    Object.assign(state,{map,x,y,dir});
-    if(!state.visited.includes(parent(map)))state.visited.push(parent(map));
-    image(map);snapCamera();updateHud();save();
-    warp.applied=true;
+    place(warp.target);warp.applied=true;
     $('fade').classList.remove('fading');
   }
   if(now-warp.start>=335)warp=null;
@@ -247,10 +314,11 @@ function travel() {
   const r=selectedRegion;
   if(!state.visited.includes(r)&&!(unlocked(r)&&branches.some(b=>b[0]===r)))return;
   switchScreen('world');
-  transition(r==='shire'?[r,16,5,'w']:[r,2,12,'d']);
+  transition([r,...maps[r].spawn]);
 }
 function startFight(enemy) {
   const hp=foes[enemy][1];
+  held.clear();queued=null;
   battle={enemy,hp,max:hp,log:'¡'+foes[enemy][0]+' bloquea el sendero!',menu:'main',busy:false,end:null,start:performance.now()};
   switchScreen('battle');
 }
@@ -267,14 +335,14 @@ function fight(action) {
     battle=null;switchScreen('world');
     if(result==='win'){
       reward(map);
-      if(map==='mordor')converse('Monte del Destino',['Frodo se aferra a la roca. El Anillo desaparece entre las llamas y la montaña tiembla.','La Tierra Media queda libre. Has completado la historia. Tu Ficha de Héroe guarda las hazañas del viaje.']);
+      if(map==='mordor')converse('Monte del Destino',[`${hero().name} se aferra a la roca. El Anillo desaparece entre las llamas y la montaña tiembla.`,'La Tierra Media queda libre. Has completado la historia. Tu Ficha de Héroe guarda las hazañas del viaje.']);
     }
     else if(result==='loss'){
-      state.hp=maxHp;transition([map,2,12,'d']);
+      state.hp=maxHp;transition([map,...maps[map].spawn]);
     }
     else {
-      const [x,y]=maps[map].trail[maps[map].challenge.index-2];
-      Object.assign(state,{x,y,dir:'a'});snapCamera();
+      const [x,y,dir]=maps[map].spawn;
+      Object.assign(state,{x,y,dir});snapCamera();
     }
     save();updateHud();return;
   }
@@ -285,15 +353,15 @@ function fight(action) {
   const consume={provisions:'supplies',tonic:'tonics'}[action];
   const guard=action==='guard';
   if(consume) {
-    if(!heal(consume)){duel.log='Frodo ya tiene todos sus PV.';renderUI();return;}
-    duel.log='Frodo recupera fuerzas.';
+    if(!heal(consume)){duel.log=hero().name+' ya tiene todos sus PV.';renderUI();return;}
+    duel.log=hero().name+' recupera fuerzas.';
   } else if(guard){
-    duel.log='Frodo se cubre y recupera 5 PV.';state.hp=Math.min(maxHp,state.hp+5);
+    duel.log=hero().name+' se cubre y recupera 5 PV.';state.hp=Math.min(maxHp,state.hp+5);
   } else {
     const heavy=action==='strike';
     const dmg=(heavy?15:11)+state.weapon*3+(state.turns%3);
     duel.hp=Math.max(0,duel.hp-dmg);duel.hit=performance.now();
-    duel.log=heavy?'¡Golpe firme! '+dmg+' de daño.':'Frodo inflige '+dmg+' de daño.';
+    duel.log=heavy?'¡Golpe firme! '+dmg+' de daño.':hero().name+' inflige '+dmg+' de daño.';
     if(!duel.hp){duel.end='win';duel.log='¡Victoria! Encuentras provisiones y 8 monedas.';renderUI();return;}
   }
   duel.busy=true;renderUI();
@@ -303,15 +371,17 @@ function fight(action) {
     state.hp=Math.max(0,state.hp-damage);
     duel.log=foes[duel.enemy][0]+' inflige '+damage+' de daño.';
     duel.busy=false;
-    if(!state.hp){duel.end='loss';duel.log='Frodo despierta a salvo en la entrada de la ruta.';}
+    if(!state.hp){duel.end='loss';duel.log=hero().name+' despierta a salvo en la entrada de la ruta.';}
     renderUI();
   },420);
 }
 function act(value) {
   const [action,arg]=value.split(':');
-  if(action==='close'){switchScreen(['help','confirm'].includes(screen)?'title':'world');return;}
-  if(action==='new'){if(stored)switchScreen('confirm');else begin(fresh());return;}
-  if(action==='confirm-new'){begin(fresh());return;}
+  if(action==='close'){switchScreen(['help','confirm','choose'].includes(screen)?'title':'world');return;}
+  if(action==='new'){chosenHero='frodo';switchScreen(stored?'confirm':'choose');return;}
+  if(action==='confirm-new'){switchScreen('choose');return;}
+  if(action==='hero'&&Object.hasOwn(adventurers,arg)){chosenHero=arg;renderUI();return;}
+  if(action==='start'&&screen==='choose'){void begin({...fresh(),hero:chosenHero});return;}
   if(action==='continue'&&stored){begin(structuredClone(stored));return;}
   if(action==='help'||action==='title'){switchScreen(action);return;}
   if(action==='tab'){bagTab=Number(arg);renderUI();return;}
@@ -333,11 +403,10 @@ $('full').addEventListener('click',async ()=>{
   } catch { $('status').textContent='Pantalla completa no disponible'; }
 });
 
-const keys={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};
-function movementKey(key){return keys[key]??(key.length===1?key.toLowerCase():key);}
+function movementKey(key){return key.length===1?key.toLowerCase():key;}
 function press(key,repeating=false) {
   key=movementKey(key);
-  if(warp)return;
+  if(warp||screen==='loading')return;
   if(Object.hasOwn(dirs,key)){
     if(screen==='world'&&!repeating){
       held.add(key);queued=key;
@@ -347,7 +416,12 @@ function press(key,repeating=false) {
   }
   if(repeating)return;
   if(screen==='title'&&key==='Enter'){act(stored?'continue':'new');return;}
-  if(['confirm','help'].includes(screen)&&key==='Escape'){act('close');return;}
+  if(['confirm','help','choose'].includes(screen)&&key==='Escape'){act('close');return;}
+  if(screen==='choose'){
+    if(key==='1'||key==='2')act('hero:'+(key==='1'?'frodo':'mara'));
+    if(key==='Enter')act('start');
+    return;
+  }
   if(screen==='dialogue'&&['e',' ','Enter'].includes(key)){nextLine();return;}
   if(screen==='battle'){
     const buttons=[...$('overlay').querySelectorAll('button')];
@@ -383,14 +457,16 @@ for(const button of document.querySelectorAll('[data-key]')){
 }
 
 function patrol(map,t=clock) {
-  if(!map.challenge||state.completed.includes(map.id))return null;
-  const {id,index}=map.challenge;
-  const sequence=[0,1,2,1];
-  const phase=Math.floor(t/520);
-  const a=sequence[phase%4],b=sequence[(phase+1)%4];
-  const [x,y]=map.trail[index+a];
-  const [tx,ty]=map.trail[index+b];
-  return {x,y,id,tx,ty,progress:(t%520)/520,dir:tx>x?3:tx<x?2:ty>y?0:1,index};
+  const challenge=map.challenge;
+  if(!challenge||state.completed.includes(map.id)||challenge.patrol.length<2)return null;
+  const path=challenge.patrol,period=(path.length-1)*2;
+  const index=n=>n<path.length?n:period-n;
+  const phase=Math.floor(t/520)%period;
+  const [x,y]=path[index(phase)], [tx,ty]=path[index((phase+1)%period)];
+  return {x,y,id:challenge.id,tx,ty,progress:(t%520)/520,dir:tx>x?3:tx<x?2:ty>y?0:1};
+}
+function occupies(foe,x,y) {
+  return foe&&(foe.x===x&&foe.y===y||foe.tx===x&&foe.ty===y);
 }
 function move(dir,now) {
   queued=null;
@@ -398,7 +474,18 @@ function move(dir,now) {
   updateHud();
   const map=maps[state.map];
   const [dx,dy]=dirs[dir],x=state.x+dx,y=state.y+dy;
-  if(map.blocked[y]?.[x]!==false||map.people.some(p=>p.x===x&&p.y===y))return;
+  const gate=portalAt(map,x,y,dir);
+  if(gate){
+    if(available(gate))transition(gate.target);
+    else {
+      held.clear();
+      converse(hero().name,[state.map==='shire'?'Primero debo hablar con Gandalf en Bolsón Cerrado.':'Aún queda algo por hacer en esta ruta.']);
+    }
+    return;
+  }
+  if(!canWalk(map,x,y)||map.doors[x+','+y])return;
+  const foe=patrol(map);
+  if(occupies(foe,x,y)){startFight(foe.id);return;}
   motion++;
   step={x,y,fromX:state.x,fromY:state.y,start:now,delay:125};
 }
@@ -407,87 +494,47 @@ function update(now) {
   if(screen!=='world')return;
   if(step&&now-step.start<step.delay)return;
   if(step){
-    const map=maps[state.map];
     state.x=step.x;state.y=step.y;step=null;
-    const key=state.x+','+state.y;
-    const portal=map.doors[key];
-    if(portal){
-      if(state.map==='shire'&&portal[0]==='bree'&&!state.met){
-        converse('Frodo',['Primero debo hablar con Gandalf en Bolsón Cerrado.']);
-      }else if(map.exit&&key===map.exit.join(',')&&!state.completed.includes(map.id)){
-        converse('Frodo',['Aún queda algo por hacer en esta ruta.']);
-      }else transition(portal);
-      return;
-    }
-    const foe=patrol(map);
-    if(foe){
-      const [x,y]=map.trail[foe.index+2];
-      if(state.x===x&&state.y===y||state.x===foe.x&&state.y===foe.y){
-        startFight(foe.id);return;
-      }
-    }
     save();updateHud();
   }
+  const foe=patrol(maps[state.map],now);
+  if(occupies(foe,state.x,state.y)){startFight(foe.id);return;}
   const key=queued??[...held].at(-1);
   if(key)move(key,now);
 }
 function position(t) {
-  if(!step)return {x:state.x*TILE+16,y:state.y*TILE+27};
+  if(!step)return {x:state.x*TILE+16,y:state.y*TILE+16};
   const p=Math.min(1,Math.max(0,(t-step.start)/step.delay));
-  return {x:(step.fromX+(step.x-step.fromX)*p)*TILE+16,y:(step.fromY+(step.y-step.fromY)*p)*TILE+27};
+  return {x:(step.fromX+(step.x-step.fromX)*p)*TILE+16,y:(step.fromY+(step.y-step.fromY)*p)*TILE+16};
 }
 function targetCamera(p) {
   const {w,h}=maps[state.map];
-  return {x:Math.min(Math.max(0,w*TILE-VIEW.w),Math.max(0,p.x-VIEW.w/2)),
-    y:Math.min(Math.max(0,h*TILE-VIEW.h),Math.max(0,p.y-VIEW.h/2))};
+  return {x:Math.min(Math.max(0,w*TILE-VIEW.w/ZOOM),Math.max(0,p.x-VIEW.w/(2*ZOOM))),
+    y:Math.min(Math.max(0,h*TILE-VIEW.h/ZOOM),Math.max(0,p.y-VIEW.h/(2*ZOOM)))};
 }
 function snapCamera(){cam=targetCamera(position(0));}
 function sprite(id,col,row,size,x,y,scale=1) {
   const side=Math.round(size*scale);
   draw(id,col*size,row*size,size,size,Math.round(x-side/2),Math.round(y-side),side,side);
 }
-function tileDiamond(x,y,color) {
-  const px=x*TILE+16,py=y*TILE+24;
-  ctx.fillStyle='#192118';ctx.fillRect(px-9,py-4,18,8);
-  ctx.fillStyle=color;ctx.fillRect(px-6,py-2,12,4);ctx.fillRect(px-2,py-5,4,10);
-}
-const trailLayers=new Map();
-function trailLayer(map) {
-  if(trailLayers.has(map.id))return trailLayers.get(map.id);
-  const surface=document.createElement('canvas');
-  surface.width=map.w*TILE;surface.height=map.h*TILE;
-  const g=surface.getContext('2d');
-  const guide=map.people.find(p=>p.region);
-  const paths=[map.trail,[[2,11],[2,13]]];
-  if(guide)paths.push([[guide.x,guide.y-1],[guide.x,guide.y+1]]);
-  g.lineJoin='round';g.lineCap='round';
-  g.beginPath();
-  for(const path of paths)for(const [i,[x,y]] of path.entries()) {
-    if(i===0)g.moveTo(x*TILE+16,y*TILE+23);else g.lineTo(x*TILE+16,y*TILE+23);
+function paintGate(x,y,gate) {
+  if(!available(gate))return;
+  const [dx,dy]=dirs[gate.dir];
+  const px=x*TILE+16-dx*13,py=y*TILE+16-dy*12;
+  ctx.save();
+  ctx.translate(px,py);
+  ctx.fillStyle=gate.kind==='door'?'#f4d184bf':'#f3d9a79c';
+  if(gate.kind==='door'){
+    ctx.fillRect(-2,-1,4,2);ctx.fillRect(-1,-2,2,4);
+  }else{
+    ctx.rotate(Math.atan2(dy,dx));
+    ctx.beginPath();
+    ctx.moveTo(-5,-1);ctx.lineTo(1,-1);ctx.lineTo(1,-4);ctx.lineTo(6,0);
+    ctx.lineTo(1,4);ctx.lineTo(1,1);ctx.lineTo(-5,1);ctx.closePath();ctx.fill();
   }
-  g.strokeStyle='#1c271ca8';g.lineWidth=25;g.stroke();
-  g.strokeStyle=map.color;g.lineWidth=20;g.stroke();
-  const bounds=g.getImageData(0,0,surface.width,surface.height).data;
-  for(let y=2;y<surface.height;y+=3){
-    for(let x=2;x<surface.width;x+=3){
-      const offset=(y*surface.width+x)*4;
-      if(bounds[offset+3]<238)continue;
-      const n=(Math.imul(x+map.id.length,16777619)^Math.imul(y,73244475))>>>0;
-      g.fillStyle=['#392c2133','#f7dda83c','#20241a27','#fcf1d526'][n%4];
-      g.fillRect(x,y,1+(n>>>4)%3,1+(n>>>6)%2);
-    }
-  }
-  trailLayers.set(map.id,surface);
-  return surface;
+  ctx.restore();
 }
-function drawTrail(map) {
-  if(!map.trail)return;
-  ctx.fillStyle='#101b1829';ctx.fillRect(0,0,map.w*TILE,map.h*TILE);
-  ctx.drawImage(trailLayer(map),0,0);
-  const [ex,ey]=map.exit;
-  tileDiamond(ex,ey,state.completed.includes(map.id)?'#e5ba64':'#777865');
-  tileDiamond(2,13,'#b1aa73');
-}
+const cast=['sam','rosie','pippin','keeper','elf','lady','ranger','guard','smith'];
 function shireAmbience(now) {
   for(const [x,y,phase] of [[535,5,0],[775,128,240],[860,330,480]]){
     for(let i=0;i<4;i++){
@@ -509,18 +556,18 @@ function drawWorld(now,dt) {
   cam.x+=(target.x-cam.x)*f;cam.y+=(target.y-cam.y)*f;
   ctx.fillStyle='#151b16';ctx.fillRect(0,0,VIEW.w,VIEW.h);
   ctx.save();
+  ctx.scale(ZOOM,ZOOM);
   ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
   // The interiors have ten 32 px rows and a 4 px floor border.
   draw(map.id,0,0,map.w*TILE,Math.max(map.h*TILE,VIEW.h));
-  drawTrail(map);
-  if(map.id==='shire'){
-    shireAmbience(now);
-    tileDiamond(16,2,'#e5ba64');tileDiamond(20,16,'#e5ba64');tileDiamond(29,8,state.met?'#e5ba64':'#777865');
+  if(map.id==='shire')shireAmbience(now);
+  for(const [key,gate] of Object.entries(map.doors)){
+    const [x,y]=key.split(',').map(Number);
+    paintGate(x,y,gate);
   }
-  if(map.id==='bag-end'||map.id==='green-dragon')tileDiamond(8,9,'#e5ba64');
   const actors=[];
   for(const person of map.people) {
-    const x=person.x*TILE+16,y=person.y*TILE+28;
+    const x=person.x*TILE+16,y=person.y*TILE+17;
     if(person.name==='Escritorio')continue;
     actors.push({y,paint(){
       if(person.name==='Gandalf'){
@@ -529,20 +576,20 @@ function drawWorld(now,dt) {
         ctx.fillStyle='#353d3c';ctx.fillRect(x-7,y-16,14,16);
         ctx.fillStyle='#858f7f';ctx.fillRect(x-5,y-17,10,9);
         ctx.fillStyle='#cab783';ctx.fillRect(x-2,y-14,4,4);
-      }else if(person.region) sprite('hero',0,0,48,x,y,.84);
+      }else if(cast.includes(person.look))sprite('residents',cast.indexOf(person.look),person.face,48,x,y,.86);
       if(person.name==='Gandalf'&&!state.met||person.region&&!state.completed.includes(person.region))pin(x,y-48,now);
     }});
   }
   const foe=patrol(map,now);
   if(foe){
     const x=(foe.x+(foe.tx-foe.x)*foe.progress)*TILE+16;
-    const y=(foe.y+(foe.ty-foe.y)*foe.progress)*TILE+26;
+    const y=(foe.y+(foe.ty-foe.y)*foe.progress)*TILE+17;
     actors.push({y,paint:()=>sprite('patrols',foe.id,foe.dir,40,x,y,1.05)});
   }
   actors.push({y:p.y,paint(){
     ctx.fillStyle='#17211570';ctx.fillRect(Math.round(p.x-9),Math.round(p.y-4),18,5);
     const frame=step?(Math.floor((now-step.start)/43)%2===0?1+motion%2:0):0;
-    sprite('hero',frame,dirs[state.dir][2],48,p.x,p.y,.91);
+    sprite(hero().art,frame,dirs[state.dir][2],48,p.x,p.y,.91);
   }});
   actors.sort((a,b)=>a.y-b.y).forEach(actor=>actor.paint());
   ctx.restore();
@@ -562,12 +609,15 @@ function drawBattle(now) {
   const flash=battle.hit&&now-battle.hit<200?Math.round(Math.sin((now-battle.hit)/15)*6):0;
   if(battle.enemy<4)draw('foes',foes[battle.enemy][3]*144,0,144,224,350+flash,23,106,141);
   else sprite('patrols',battle.enemy,0,40,405+flash,164,3.55);
-  sprite('hero',0,1,48,145,226,2.52);
+  sprite(hero().art,0,1,48,145,226,2.52);
 }
 function tick(now) {
   const dt=Math.min(40,now-(last||now));last=now;clock=now;
   update(now);
-  if(['title','help','confirm'].includes(screen)){
+  if(screen==='loading'){
+    ctx.fillStyle='#372c1e';ctx.fillRect(0,0,VIEW.w,VIEW.h);
+    draw('travel-parchment',0,0,VIEW.w,VIEW.h);
+  }else if(['title','help','confirm','choose'].includes(screen)){
     ctx.fillStyle='#1b2b1d';ctx.fillRect(0,0,VIEW.w,VIEW.h);
     draw('title',0,0,VIEW.w,VIEW.h);
   }else if(screen==='battle')drawBattle(now);
@@ -576,3 +626,4 @@ function tick(now) {
 }
 renderUI();
 requestAnimationFrame(tick);
+void prepare('Preparando la Tierra Media',journeyFiles,900).then(()=>switchScreen('title'));

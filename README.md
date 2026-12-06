@@ -8,7 +8,7 @@ Ejecuta `npm start` con Node 20 o posterior y abre <http://localhost:8000>. Pued
 
 | Control | Acción |
 | --- | --- |
-| WASD o flechas | Movimiento cardinal, 32 px por paso |
+| WASD | Movimiento cardinal, 32 px por paso |
 | E o Espacio | Hablar, examinar y avanzar el diálogo |
 | Enter o Escape | Mochila o cerrar menú |
 | M | Atlas de la Tierra Media |
@@ -28,4 +28,4 @@ Empiezas cerca de Bolsón Cerrado. Habla con Gandalf y cruza el puente oriental.
 - `dist/assets/` contiene arte del proyecto y las referencias visuales. Véase [ART.md](ART.md) para el origen de cada recorte.
 - `npm test` comprueba conectividad, portales, posiciones iniciales y recursos.
 
-Los mapas de La Comarca y sus dos interiores usan la imagen del plano recortada con colisiones ajustadas a mano. El resto de zonas usa fondos regionales y senderos jugables sobre el arte conceptual.
+Las zonas usan los planos y fondos del proyecto con terreno delimitado en `dist/terrain.js`. Las flechas señalan rutas disponibles y los puntos indican umbrales de puertas. Cada aventura permite escoger entre Frodo y Mara. El navegador puede instalar la aventura como app web con el icono del Anillo.

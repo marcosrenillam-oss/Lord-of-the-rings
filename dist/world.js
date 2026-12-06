@@ -1,5 +1,8 @@
+import {ground, sites} from './terrain.js';
+
 export const TILE = 32;
 export const VIEW = { w: 576, h: 324 };
+export const ZOOM = 1.43;
 export const dirs = { s:[0,1,0], w:[0,-1,1], a:[-1,0,2], d:[1,0,3] };
 
 export const chapters = [
@@ -33,63 +36,126 @@ export const foes = [
   ['Trol de las cavernas',44,9,0],['Araña gigante',39,9,3],['Huargo',34,8,0],['Jinete negro',48,10,2]
 ];
 
-function map(id,w,h,paths,doors={},people=[]) {
+function floor(spans,w,h) {
   const blocked=Array.from({length:h},()=>Array(w).fill(true));
-  for (const [x,y] of paths) blocked[y][x]=false;
-  return {id,w,h,blocked,paths,doors,people};
-}
-function lines(...paths) {
-  const tiles = new Map();
-  for (const path of paths) {
-    let [x,y] = path[0];
-    const add=()=>tiles.set(x+','+y,[x,y]);
-    add();
-    for(const [tx,ty] of path.slice(1)) {
-      while(x!==tx){x+=Math.sign(tx-x);add();}
-      while(y!==ty){y+=Math.sign(ty-y);add();}
+  for (const span of spans) {
+    const [rows,columns]=span.split(':');
+    const [top,bottom=top]=rows.split('-').map(Number);
+    for(const range of columns.split(' ')){
+      const [left,right=left]=range.split('-').map(Number);
+      for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++)blocked[y][x]=false;
     }
   }
-  return [...tiles.values()];
+  return blocked;
 }
-const shirePaths=lines(
-  [[16,2],[16,5],[17,5],[17,6],[19,6],[19,7],[26,7],[26,8],[29,8]],
-  [[16,5],[12,5],[12,6],[8,6],[8,7],[7,7],[7,8],[6,8],[6,10],[13,10],[16,10],[16,11],[17,11],[17,12],[13,12],[12,12],[12,16],[13,16],[13,17],[20,17],[20,16]],
-  [[0,18],[3,18],[3,15],[3,12],[4,12],[4,11],[5,11],[5,10],[6,10]],
-  [[19,7],[19,10],[17,10],[16,10]], [[17,12],[20,12],[21,11],[21,10],[23,10]],
-  [[7,8],[6,8],[5,8],[5,7],[4,7],[4,6],[3,6]],
-  [[24,5],[25,5],[25,7]], [[10,6],[10,5],[11,5]],
-  [[13,17],[13,18],[10,18],[8,18],[7,19],[3,19]],
-  [[20,17],[24,17],[25,17],[25,16],[26,16],[27,16],[28,16]]
-);
-const squares=(x,y,w,h)=>Array.from({length:w*h},(_,i)=>[x+i%w,y+Math.floor(i/w)]);
-const rooms={
-  shire:map('shire',30,20,shirePaths,{'16,2':['bag-end',8,7,'w'],'20,16':['green-dragon',8,7,'w'],'29,8':['bree',2,12,'d']},
-    [{x:13,y:9,name:'Sam'},{x:20,y:18,name:'Molinero'}]),
-  'bag-end':map('bag-end',18,10,[...squares(5,3,9,2),...squares(5,5,2,2),...squares(10,5,4,2),...squares(3,7,12,1),[8,8],[8,9]],
-    {'8,9':['shire',16,3,'s']},[{x:11,y:5,name:'Gandalf'},{x:8,y:5,name:'Escritorio'}]),
-  'green-dragon':map('green-dragon',18,10,[...squares(3,4,13,1),...squares(6,5,6,3),...squares(3,6,3,1),...squares(12,6,4,1),[8,8],[8,9]],
-    {'8,9':['shire',20,17,'s']},[{x:11,y:4,name:'Posadera'}])
-};
-const trails=[
- [[2,12],[6,12],[6,10],[10,10],[10,7],[16,7],[16,9],[21,9],[21,6],[25,6]],
- [[2,12],[5,12],[5,9],[10,9],[10,7],[15,7],[15,11],[21,11],[21,5],[25,5]],
- [[2,12],[7,12],[7,8],[12,8],[12,5],[18,5],[18,9],[23,9],[23,6],[25,6]],
- [[2,12],[4,12],[4,8],[9,8],[9,10],[14,10],[14,6],[20,6],[20,9],[25,9]]
-];
-export const maps={...rooms};
+
+export function canWalk(map,x,y) {
+  return map.blocked[y]?.[x]===false&&!map.people.some(person=>person.x===x&&person.y===y);
+}
+export function findPath(map,start,end) {
+  const queue=[[start]];
+  const seen=new Set([start.join(',')]);
+  for(let i=0;i<queue.length;i++){
+    const path=queue[i],[x,y]=path.at(-1);
+    if(x===end[0]&&y===end[1])return path;
+    for(const [dx,dy] of Object.values(dirs)){
+      const pos=[x+dx,y+dy], key=pos.join(',');
+      if(!seen.has(key)&&canWalk(map,...pos)) {seen.add(key);queue.push([...path,pos]);}
+    }
+  }
+  return [];
+}
+function make(id,w,h,spans,spawn,people=[],doors={}) {
+  return {id,w,h,blocked:floor(spans,w,h),spawn,people,doors};
+}
+const gate=(kind,name,target,dir)=>({kind,name,target,dir});
+const room=(name,target,dir)=>gate('door',name,target,dir);
+const road=(name,target,dir,requires)=>({...gate('road',name,target,dir),requires});
+const shire=make('shire',30,20,ground.shire,[16,5,'w'],[
+  {x:18,y:6,name:'Sam',look:'sam',face:0},
+  {x:23,y:6,name:'Rosita',look:'rosie',face:0},
+  {x:13,y:10,name:'Merry',look:'pippin',face:0},
+  {x:20,y:18,name:'Molinero',look:'smith',face:1}
+],{
+  '16,2':room('Bolsón Cerrado',['bag-end',8,7,'w'],'w'),
+  '20,16':room('El Dragón Verde',['green-dragon',8,7,'w'],'w'),
+  '29,8':road('Bree',['bree',...sites.bree[0],'w'],'d','shire')
+});
+const bag=make('bag-end',18,10,[
+  '3:5-12','4:5-7 10-13','5:6-7 10-13','6:5-7 10-14','7:4-14'
+],[8,7,'w'],[
+  {x:11,y:5,name:'Gandalf',look:'gandalf',face:0},
+  {x:9,y:5,name:'Escritorio'}
+],{
+  '8,8':room('Hobbiton',['shire',16,3,'s'],'s')
+});
+const inn=make('green-dragon',18,10,[
+  '4:3-15','5:6-11','6:3-5 6-12 14-15','7:6-12'
+],[8,7,'w'],[
+  {x:11,y:4,name:'Posadera',look:'keeper',face:0},
+  {x:4,y:6,name:'Pippin',look:'pippin',face:3}
+],{
+  '8,8':room('Hobbiton',['shire',20,17,'s'],'s')
+});
+export const maps={shire,'bag-end':bag,'green-dragon':inn};
+
+function outward(from,to) {
+  const dx=to[0]-from[0],dy=to[1]-from[1];
+  return Math.abs(dx)>Math.abs(dy)?(dx>0?'d':'a'):(dy>0?'s':'w');
+}
 for (const [i,r] of regions.entries()) {
   const [id,,,,,color,,enemy,name]=r;
   if(id==='shire')continue;
-  const trail=lines(trails[(i-1)%trails.length]);
-  const [ex,ey]=trail.at(-1), [px,py]=trail[trail.length-3];
-  const [cx,cy]=trail[Math.floor(trail.length*.49)];
+  const [arrival,entrance,end,resident,beats]=sites[id];
+  const [x,y,person,look]=resident;
+  const cameFrom=i<chapters.length?chapters[i-1][0]:r[9];
   const next=chapters[i+1]?.[0];
-  const previous=i<chapters.length?chapters[i-1]?.[0]:r[9];
-  const back=previous==='shire'?['shire',28,8,'a']:previous?[previous,2,12,'d']:null;
-  maps[id]={...map(id,28,16,[...trail,[px,py-1],[px,py-2],[2,11],[2,13]],
-    {'2,13':back,[ex+','+ey]:next?[next,2,12,'d']:null},
-    [...(name?[{x:px,y:py-1,name,region:id}]:[]),{x:2,y:11,name:'Piedra de camino',rest:true}]),
-    color, exit:[ex,ey],challenge: enemy==null?null:{id:enemy,index:Math.floor(trail.length*.49),origin:[cx,cy]},trail};
+  const backSite=sites[cameFrom];
+  const back=backSite?[cameFrom,...backSite[0],'w']:['shire',28,8,'a'];
+  const map=make(id,28,16,ground[id],[...arrival,'w'],[
+    {x,y,name:person,look,face:0,rest:look==='stone',region:name===person?id:null}
+  ],{
+    [entrance.join(',')]:road(region(cameFrom)[1],back,outward(arrival,entrance))
+  });
+  if(end){
+    const from=findPath(map,arrival,end).at(-2)??arrival;
+    map.doors[end.join(',')]=road(region(next)[1],[next,...sites[next][0],'w'],outward(from,end),id);
+  }
+  if(beats){
+    const patrol=findPath(map,beats[0],beats[1]);
+    map.challenge={id:enemy,patrol};
+  }
+  map.color=color;
+  maps[id]=map;
+}
+
+const sideRoads={
+  havens:[5,9,'a'],
+  angmar:[6,2,'a'],
+  erebor:[11,13,'s'],
+  anduin:[6,14,'s'],
+  emyn:[21,12,'w'],
+  rhun:[26,10,'d'],
+  harad:[5,9,'a']
+};
+for(const [id,,,,,,,,,anchor] of branches){
+  const [x,y,dir]=sideRoads[id];
+  const map=maps[anchor],branch=maps[id];
+  const [dx,dy]=dirs[dir];
+  const approach=[x-dx,y-dy];
+  if(!canWalk(map,...approach))continue;
+  map.doors[x+','+y]=road(region(id)[1],[id,...branch.spawn],dir,anchor);
+  const entry=branch.doors[sites[id][1].join(',')];
+  entry.target=[anchor,...approach,dir];
+}
+
+export function openGround(id,x,y){
+  const map=maps[id];
+  return canWalk(map,x,y)&&!map.doors[x+','+y];
+}
+export function portalAt(map,x,y,dir) {
+  const gate=map.doors[x+','+y];
+  return gate&&(gate.dir===dir||gate.kind==='road')?gate:null;
 }
 export function parent(region){ return ['bag-end','green-dragon'].includes(region)?'shire':region; }
 export function region(id){return regions.find(item=>item[0]===parent(id));}
