@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="Un RPG retro de exploración y combate por turnos en la Tierra Media.">
+  <link rel="icon" href="./assets/icon.webp">
+  <title>Chronicles of Middle-earth</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand"><img src="./assets/icon.webp" alt=""><div><span class="overline">THE LORD OF THE RINGS</span><h1>Chronicles of Middle-earth</h1></div></div>
+      <button id="full" class="quiet" type="button" aria-label="Pantalla completa">⛶ <span>Pantalla completa</span></button>
+    </header>
+    <section id="frame" aria-label="Vista del juego">
+      <div id="viewport" tabindex="0" aria-label="Juego. Usa W A S D para caminar y E para interactuar.">
+        <canvas id="canvas" width="576" height="324"></canvas>
+        <div id="hud" hidden>
+          <div class="location"><span id="region"></span><strong id="area"></strong></div>
+          <div class="stats"><span>FRODO</span><meter id="hp" value="44" min="0" max="44"></meter><small id="hp-text"></small></div>
+          <div id="objective" class="objective"></div>
+          <div id="prompt" class="prompt" hidden></div>
+        </div>
+        <div id="overlay" class="overlay"></div>
+        <div id="fade" aria-hidden="true"></div>
+      </div>
+    </section>
+    <footer>
+      <div class="keys">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Caminar</span>
+        <span><kbd>E</kbd> Interactuar</span>
+        <span><button type="button" class="key" data-key="m">M</button> Mapa</span>
+        <span><button type="button" class="key" data-key="Escape">ESC</button> Mochila</span>
+      </div>
+      <div id="status" role="status">Guardado en este navegador</div>
+    </footer>
+    <div class="touch" aria-label="Controles táctiles">
+      <div class="dpad"><button data-key="w" aria-label="Arriba">↑</button><button data-key="a" aria-label="Izquierda">←</button><button data-key="s" aria-label="Abajo">↓</button><button data-key="d" aria-label="Derecha">→</button></div>
+      <button data-key="e" class="action">Interactuar</button>
+    </div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
