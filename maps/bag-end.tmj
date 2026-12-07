@@ -1,0 +1,911 @@
+{
+  "compressionlevel": -1,
+  "height": 12,
+  "width": 18,
+  "infinite": false,
+  "nextlayerid": 7,
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "tiledversion": "1.11.2",
+  "tileheight": 32,
+  "tilewidth": 32,
+  "type": "map",
+  "version": "1.10",
+  "properties": [
+    {
+      "name": "gameId",
+      "type": "string",
+      "value": "bag-end"
+    }
+  ],
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "name": "Suelo de la Tierra Media",
+      "tilewidth": 32,
+      "tileheight": 32,
+      "tilecount": 14,
+      "columns": 8,
+      "margin": 0,
+      "spacing": 0,
+      "image": "terrain.png",
+      "imagewidth": 256,
+      "imageheight": 64,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "grass"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "dirt"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "water"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hedge"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bridge"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "sand"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "farm"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "wood"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "void"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "brickwall"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "threshold"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "rug"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "greenrug"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "collision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "firstgid": 100,
+      "name": "Decorado de Hobbiton",
+      "tilewidth": 112,
+      "tileheight": 112,
+      "tilecount": 25,
+      "columns": 6,
+      "margin": 0,
+      "spacing": 0,
+      "image": "props.png",
+      "imagewidth": 672,
+      "imageheight": 560,
+      "objectalignment": "bottomleft",
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hobbit"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "tavern"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "mill"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "partyTree"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "well"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "lamp"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "sign"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "crate"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hay"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bench"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "pumpkin"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "willow"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "tree"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "fence"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "flower"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bush"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "fireplace"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bed"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "table"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "shelf"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "desk"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "plant"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "doorframe"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "counter"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "stool"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Suelo",
+      "type": "tilelayer",
+      "width": 18,
+      "height": 12,
+      "data": [
+        9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+        9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+        9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9,
+        9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9,
+        9, 9, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 8, 8, 12, 12, 12, 12, 12, 12, 12, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 8, 8, 12, 12, 12, 12, 12, 12, 12, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 8, 8, 12, 12, 12, 12, 12, 12, 12, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 9, 9,
+        9, 9, 10, 10, 10, 10, 10, 10, 10, 11, 10, 10, 10, 10, 10, 10, 9, 9,
+        9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "name": "Colisiones",
+      "type": "tilelayer",
+      "width": 18,
+      "height": 12,
+      "data": [
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 0, 14, 14, 0, 0, 0, 14, 0, 0, 0, 14, 0, 14, 14, 14,
+        14, 14, 14, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14,
+        14, 14, 14, 0, 0, 0, 0, 0, 14, 14, 0, 0, 0, 0, 0, 14, 14, 14,
+        14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14,
+        14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14,
+        14, 14, 14, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14
+      ],
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 3,
+      "name": "Objetos",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 1,
+          "name": "fireplace",
+          "gid": 116,
+          "x": 249,
+          "y": 144,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "bed",
+          "gid": 117,
+          "x": 89,
+          "y": 176,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "table",
+          "gid": 118,
+          "x": 217,
+          "y": 208,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "shelf",
+          "gid": 119,
+          "x": 377,
+          "y": 144,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "desk",
+          "gid": 120,
+          "x": 409,
+          "y": 240,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "bench",
+          "gid": 109,
+          "x": 89,
+          "y": 304,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "plant",
+          "gid": 121,
+          "x": 377,
+          "y": 304,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "shelf",
+          "gid": 119,
+          "x": 121,
+          "y": 144,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "doorframe",
+          "gid": 122,
+          "x": 249,
+          "y": 343,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "name": "Personajes",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 10,
+          "name": "Gandalf",
+          "point": true,
+          "x": 368,
+          "y": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": "gandalf"
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[]"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Escritorio",
+          "point": true,
+          "x": 464,
+          "y": 240,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[]"
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "name": "Entradas",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 12,
+          "name": "Hobbiton",
+          "point": true,
+          "x": 304,
+          "y": 336,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "door"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "s"
+            },
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "shire"
+            },
+            {
+              "name": "targetX",
+              "type": "int",
+              "value": 17
+            },
+            {
+              "name": "targetY",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "targetDir",
+              "type": "string",
+              "value": "s"
+            },
+            {
+              "name": "requires",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 6,
+      "name": "Inicio",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 13,
+          "name": "Entrada",
+          "point": true,
+          "x": 304,
+          "y": 304,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "w"
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "nextobjectid": 14
+}

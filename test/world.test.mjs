@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {buildTiledMaps} from '../tools/build-maps.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chapters,branches,feats,maps,dirs,canWalk,openGround,findPath,portalAt} from '../dist/world.js';
@@ -54,4 +56,9 @@ test('cada portal termina en suelo transitable',()=>{
       assert(Object.hasOwn(dirs,dir),dir);
     }
   }
+});
+
+test('la compilación del editor coincide con los mapas publicados',async()=>{
+  const generated=await readFile(new URL('../dist/tiled-levels.js',import.meta.url),'utf8');
+  assert.equal(await buildTiledMaps(),generated);
 });

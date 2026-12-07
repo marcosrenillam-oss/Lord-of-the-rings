@@ -1,0 +1,3631 @@
+{
+  "compressionlevel": -1,
+  "height": 26,
+  "width": 38,
+  "infinite": false,
+  "nextlayerid": 7,
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "tiledversion": "1.11.2",
+  "tileheight": 32,
+  "tilewidth": 32,
+  "type": "map",
+  "version": "1.10",
+  "properties": [
+    {
+      "name": "gameId",
+      "type": "string",
+      "value": "shire"
+    }
+  ],
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "name": "Suelo de la Tierra Media",
+      "tilewidth": 32,
+      "tileheight": 32,
+      "tilecount": 14,
+      "columns": 8,
+      "margin": 0,
+      "spacing": 0,
+      "image": "terrain.png",
+      "imagewidth": 256,
+      "imageheight": 64,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "grass"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "dirt"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "water"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hedge"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bridge"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "sand"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "farm"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "wood"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "void"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "brickwall"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "threshold"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "rug"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "greenrug"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "collision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "firstgid": 100,
+      "name": "Decorado de Hobbiton",
+      "tilewidth": 112,
+      "tileheight": 112,
+      "tilecount": 25,
+      "columns": 6,
+      "margin": 0,
+      "spacing": 0,
+      "image": "props.png",
+      "imagewidth": 672,
+      "imageheight": 560,
+      "objectalignment": "bottomleft",
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hobbit"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "tavern"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "mill"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "partyTree"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "well"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "lamp"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "sign"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "crate"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "hay"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bench"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "pumpkin"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "willow"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "tree"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "fence"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "flower"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bush"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "fireplace"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "bed"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "table"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "shelf"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "desk"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "plant"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "doorframe"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "counter"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "properties": [
+            {
+              "name": "gameId",
+              "type": "string",
+              "value": "stool"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Suelo",
+      "type": "tilelayer",
+      "width": 38,
+      "height": 26,
+      "data": [
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 6, 6, 6, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 6, 6, 6, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 2, 2, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 2, 2, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 2, 2, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 2, 2, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 4,
+        4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 5, 5, 2, 2, 2,
+        4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 5, 5, 2, 2, 2,
+        4, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7, 7, 7, 7, 1, 3, 3, 3, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7, 7, 7, 7, 1, 3, 3, 3, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 7, 7, 7, 7, 3, 3, 3, 1, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 1, 1, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 7, 7, 7, 7, 7, 7, 7, 7, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 4,
+        4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 4,
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "name": "Colisiones",
+      "type": "tilelayer",
+      "width": 38,
+      "height": 26,
+      "data": [
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 14, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 14, 14, 14,
+        14, 0, 0, 14, 0, 0, 14, 14, 14, 14, 14, 0, 14, 0, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 14, 14, 14, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 14, 0, 14, 14, 14, 14, 14, 0, 0, 0, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 0, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 14, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 14,
+        14, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 14, 14, 14, 14, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 14,
+        14, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 14, 14, 14, 0, 14, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        14, 0, 0, 0, 0, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 14,
+        14, 0, 0, 0, 14, 14, 14, 14, 14, 14, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 14, 14, 14, 0, 0, 0, 14,
+        14, 0, 0, 14, 0, 0, 0, 0, 0, 0, 14, 0, 14, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 14, 0, 14, 0, 0, 0, 14, 14, 14, 0, 0, 0, 14,
+        14, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 0, 0, 14, 14, 14, 0, 0, 14, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 14, 0, 0, 0, 14, 0, 0, 0, 0, 0, 14, 14, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 14, 0, 0, 14, 14, 14, 0, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 0, 0, 14, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0, 14, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 14,
+        14, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 14, 14, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 14,
+        14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 14, 0, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0, 0, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+        14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14
+      ],
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 3,
+      "name": "Objetos",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 1,
+          "name": "hobbit",
+          "gid": 100,
+          "x": 504,
+          "y": 208,
+          "width": 112,
+          "height": 112,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.02
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "tavern",
+          "gid": 101,
+          "x": 195,
+          "y": 464,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.82
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "hobbit",
+          "gid": 100,
+          "x": 231.5,
+          "y": 208,
+          "width": 81,
+          "height": 81,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.74
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": "gold"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "hobbit",
+          "gid": 100,
+          "x": 741,
+          "y": 272,
+          "width": 86,
+          "height": 86,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.78
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": "blue"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "mill",
+          "gid": 102,
+          "x": 768,
+          "y": 688,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.87
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "partyTree",
+          "gid": 103,
+          "x": 585.5,
+          "y": 496,
+          "width": 141,
+          "height": 141,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.28
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "well",
+          "gid": 104,
+          "x": 377,
+          "y": 272,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "lamp",
+          "gid": 105,
+          "x": 108,
+          "y": 336,
+          "width": 72,
+          "height": 72,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.65
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "lamp",
+          "gid": 105,
+          "x": 428,
+          "y": 336,
+          "width": 72,
+          "height": 72,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.65
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "sign",
+          "gid": 106,
+          "x": 825,
+          "y": 336,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "sign",
+          "gid": 106,
+          "x": 1113,
+          "y": 336,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "crate",
+          "gid": 107,
+          "x": 121,
+          "y": 592,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "hay",
+          "gid": 108,
+          "x": 249,
+          "y": 560,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "bench",
+          "gid": 109,
+          "x": 473,
+          "y": 560,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "bench",
+          "gid": 109,
+          "x": 665,
+          "y": 560,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "pumpkin",
+          "gid": 110,
+          "x": 793,
+          "y": 592,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "pumpkin",
+          "gid": 110,
+          "x": 249,
+          "y": 720,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "lamp",
+          "gid": 105,
+          "x": 618.5,
+          "y": 624,
+          "width": 75,
+          "height": 75,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.68
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "willow",
+          "gid": 111,
+          "x": 1074.5,
+          "y": 272,
+          "width": 123,
+          "height": 123,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.12
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "tree",
+          "gid": 112,
+          "x": 63,
+          "y": 176,
+          "width": 98,
+          "height": 98,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8922867176937871
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "tree",
+          "gid": 112,
+          "x": 86,
+          "y": 208,
+          "width": 116,
+          "height": 116,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.05379969853675
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "tree",
+          "gid": 112,
+          "x": 338,
+          "y": 144,
+          "width": 124,
+          "height": 124,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.1308237168588675
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "name": "tree",
+          "gid": 112,
+          "x": 354.5,
+          "y": 176,
+          "width": 91,
+          "height": 91,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.823561404272914
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "name": "tree",
+          "gid": 112,
+          "x": 627,
+          "y": 144,
+          "width": 122,
+          "height": 122,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.1047084109392018
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "tree",
+          "gid": 112,
+          "x": 707,
+          "y": 144,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8189738567569294
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "name": "tree",
+          "gid": 112,
+          "x": 832.5,
+          "y": 176,
+          "width": 95,
+          "height": 95,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8656589335529135
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "name": "tree",
+          "gid": 112,
+          "x": 55,
+          "y": 496,
+          "width": 114,
+          "height": 114,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.0393047369783743
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "name": "tree",
+          "gid": 112,
+          "x": 59.5,
+          "y": 528,
+          "width": 105,
+          "height": 105,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9514527363236994
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "tree",
+          "gid": 112,
+          "x": 316,
+          "y": 464,
+          "width": 104,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9410946408403107
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "tree",
+          "gid": 112,
+          "x": 339.5,
+          "y": 496,
+          "width": 121,
+          "height": 121,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.095830701722298
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "tree",
+          "gid": 112,
+          "x": 898.5,
+          "y": 464,
+          "width": 91,
+          "height": 91,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8295350706437603
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "name": "tree",
+          "gid": 112,
+          "x": 818.5,
+          "y": 496,
+          "width": 123,
+          "height": 123,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.1173559197341092
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "tree",
+          "gid": 112,
+          "x": 1108.5,
+          "y": 624,
+          "width": 119,
+          "height": 119,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.0790017581079154
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "name": "tree",
+          "gid": 112,
+          "x": 1108.5,
+          "y": 656,
+          "width": 119,
+          "height": 119,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.0780923311482185
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "tree",
+          "gid": 112,
+          "x": 414.5,
+          "y": 720,
+          "width": 99,
+          "height": 99,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9010934840189293
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "name": "tree",
+          "gid": 112,
+          "x": 483.5,
+          "y": 752,
+          "width": 89,
+          "height": 89,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8133801263873466
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "name": "tree",
+          "gid": 112,
+          "x": 59.5,
+          "y": 752,
+          "width": 105,
+          "height": 105,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9511115617933683
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "name": "tree",
+          "gid": 112,
+          "x": 723,
+          "y": 752,
+          "width": 122,
+          "height": 122,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.1103178042336368
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "name": "tree",
+          "gid": 112,
+          "x": 1084.5,
+          "y": 144,
+          "width": 103,
+          "height": 103,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9336620900197886
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "name": "tree",
+          "gid": 112,
+          "x": 1121.5,
+          "y": 144,
+          "width": 93,
+          "height": 93,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8449062360450625
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "name": "tree",
+          "gid": 112,
+          "x": 766.5,
+          "y": 496,
+          "width": 99,
+          "height": 99,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9003291428205558
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "name": "tree",
+          "gid": 112,
+          "x": 661.5,
+          "y": 688,
+          "width": 117,
+          "height": 117,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.0611375646316445
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "name": "tree",
+          "gid": 112,
+          "x": 413,
+          "y": 208,
+          "width": 102,
+          "height": 102,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9244671880151145
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "name": "tree",
+          "gid": 112,
+          "x": 94,
+          "y": 272,
+          "width": 100,
+          "height": 100,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.905881989619229
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "tree",
+          "gid": 112,
+          "x": 819.5,
+          "y": 272,
+          "width": 121,
+          "height": 121,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 1.0992093418259175
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "tree",
+          "gid": 112,
+          "x": 223.5,
+          "y": 304,
+          "width": 97,
+          "height": 97,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8848621153156273
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "name": "fence",
+          "gid": 113,
+          "x": 89,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "fence",
+          "gid": 113,
+          "x": 121,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "fence",
+          "gid": 113,
+          "x": 153,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "fence",
+          "gid": 113,
+          "x": 185,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "fence",
+          "gid": 113,
+          "x": 281,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "fence",
+          "gid": 113,
+          "x": 313,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "name": "fence",
+          "gid": 113,
+          "x": 345,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "name": "fence",
+          "gid": 113,
+          "x": 89,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "name": "fence",
+          "gid": 113,
+          "x": 121,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "name": "fence",
+          "gid": 113,
+          "x": 153,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "name": "fence",
+          "gid": 113,
+          "x": 185,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "name": "fence",
+          "gid": 113,
+          "x": 217,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "name": "fence",
+          "gid": 113,
+          "x": 249,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "name": "fence",
+          "gid": 113,
+          "x": 281,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "name": "fence",
+          "gid": 113,
+          "x": 313,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "name": "fence",
+          "gid": 113,
+          "x": 345,
+          "y": 752,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "name": "fence",
+          "gid": 113,
+          "x": 377,
+          "y": 720,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "name": "fence",
+          "gid": 113,
+          "x": 377,
+          "y": 688,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "name": "fence",
+          "gid": 113,
+          "x": 377,
+          "y": 656,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "name": "fence",
+          "gid": 113,
+          "x": 377,
+          "y": 624,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "name": "fence",
+          "gid": 113,
+          "x": 697,
+          "y": 560,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "name": "fence",
+          "gid": 113,
+          "x": 729,
+          "y": 528,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "name": "fence",
+          "gid": 113,
+          "x": 761,
+          "y": 528,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "name": "fence",
+          "gid": 113,
+          "x": 793,
+          "y": 528,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "name": "fence",
+          "gid": 113,
+          "x": 825,
+          "y": 528,
+          "width": 110,
+          "height": 110,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "name": "flower",
+          "gid": 114,
+          "x": 296.5,
+          "y": 272,
+          "width": 79,
+          "height": 79,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.7219233996234834
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "name": "flower",
+          "gid": 114,
+          "x": 320,
+          "y": 272,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8698990688845515
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "name": "flower",
+          "gid": 114,
+          "x": 443.5,
+          "y": 240,
+          "width": 105,
+          "height": 105,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9545792089402676
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "name": "flower",
+          "gid": 114,
+          "x": 609,
+          "y": 240,
+          "width": 94,
+          "height": 94,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8531664210185408
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "name": "flower",
+          "gid": 114,
+          "x": 638,
+          "y": 240,
+          "width": 100,
+          "height": 100,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9097327835019677
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "name": "flower",
+          "gid": 114,
+          "x": 551,
+          "y": 304,
+          "width": 82,
+          "height": 82,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.7496602832432836
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "name": "flower",
+          "gid": 114,
+          "x": 636,
+          "y": 464,
+          "width": 104,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9444524316769093
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "name": "flower",
+          "gid": 114,
+          "x": 708.5,
+          "y": 464,
+          "width": 87,
+          "height": 87,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.7920971892867237
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "name": "flower",
+          "gid": 114,
+          "x": 352,
+          "y": 528,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8732975562661887
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "flower",
+          "gid": 114,
+          "x": 285,
+          "y": 560,
+          "width": 102,
+          "height": 102,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9298972755111754
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "name": "flower",
+          "gid": 114,
+          "x": 136.5,
+          "y": 272,
+          "width": 79,
+          "height": 79,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.7185930289048701
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 83,
+          "name": "flower",
+          "gid": 114,
+          "x": 675.5,
+          "y": 176,
+          "width": 89,
+          "height": 89,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8076148809771985
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "flower",
+          "gid": 114,
+          "x": 960,
+          "y": 272,
+          "width": 96,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8709420964494348
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 85,
+          "name": "flower",
+          "gid": 114,
+          "x": 1059,
+          "y": 464,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8198042690753936
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 86,
+          "name": "flower",
+          "gid": 114,
+          "x": 99.5,
+          "y": 496,
+          "width": 89,
+          "height": 89,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8056740579660981
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "name": "flower",
+          "gid": 114,
+          "x": 230.5,
+          "y": 592,
+          "width": 83,
+          "height": 83,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.7525927387271076
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "name": "flower",
+          "gid": 114,
+          "x": 540,
+          "y": 688,
+          "width": 104,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.9479468091297895
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "name": "flower",
+          "gid": 114,
+          "x": 829.5,
+          "y": 720,
+          "width": 101,
+          "height": 101,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.922031060224399
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "name": "bush",
+          "gid": 115,
+          "x": 420,
+          "y": 176,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 91,
+          "name": "bush",
+          "gid": 115,
+          "x": 612,
+          "y": 176,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 92,
+          "name": "bush",
+          "gid": 115,
+          "x": 868,
+          "y": 272,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "name": "bush",
+          "gid": 115,
+          "x": 132,
+          "y": 464,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "name": "bush",
+          "gid": 115,
+          "x": 100,
+          "y": 464,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "name": "bush",
+          "gid": 115,
+          "x": 292,
+          "y": 496,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "name": "bush",
+          "gid": 115,
+          "x": 356,
+          "y": 560,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "name": "bush",
+          "gid": 115,
+          "x": 676,
+          "y": 592,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "name": "bush",
+          "gid": 115,
+          "x": 1092,
+          "y": 528,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "name": "bush",
+          "gid": 115,
+          "x": 1060,
+          "y": 208,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "name": "bush",
+          "gid": 115,
+          "x": 580,
+          "y": 720,
+          "width": 88,
+          "height": 88,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "scale",
+              "type": "float",
+              "value": 0.8
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "tint",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "name": "Personajes",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 101,
+          "name": "Sam",
+          "point": true,
+          "x": 496,
+          "y": 304,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": "sam"
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[[15,9],[15,10],[16,10],[16,9]]"
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "name": "Rosita",
+          "point": true,
+          "x": 848,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": "rosie"
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[[26,12],[25,12],[25,13],[26,13]]"
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "name": "Merry",
+          "point": true,
+          "x": 592,
+          "y": 528,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": "pippin"
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[[18,16],[19,16],[19,17],[18,17]]"
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "name": "Molinero",
+          "point": true,
+          "x": 752,
+          "y": 720,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "look",
+              "type": "string",
+              "value": "smith"
+            },
+            {
+              "name": "face",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "walk",
+              "type": "string",
+              "value": "[]"
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "name": "Entradas",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 105,
+          "name": "Bolsón Cerrado",
+          "point": true,
+          "x": 560,
+          "y": 208,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "door"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "w"
+            },
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "bag-end"
+            },
+            {
+              "name": "targetX",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "targetY",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "targetDir",
+              "type": "string",
+              "value": "w"
+            },
+            {
+              "name": "requires",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "name": "El Dragón Verde",
+          "point": true,
+          "x": 240,
+          "y": 464,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "door"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "w"
+            },
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "green-dragon"
+            },
+            {
+              "name": "targetX",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "targetY",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "targetDir",
+              "type": "string",
+              "value": "w"
+            },
+            {
+              "name": "requires",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "name": "Bree",
+          "point": true,
+          "x": 1200,
+          "y": 368,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "road"
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "d"
+            },
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "bree"
+            },
+            {
+              "name": "targetX",
+              "type": "int",
+              "value": 14
+            },
+            {
+              "name": "targetY",
+              "type": "int",
+              "value": 14
+            },
+            {
+              "name": "targetDir",
+              "type": "string",
+              "value": "w"
+            },
+            {
+              "name": "requires",
+              "type": "string",
+              "value": "shire"
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 6,
+      "name": "Inicio",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 108,
+          "name": "Entrada",
+          "point": true,
+          "x": 560,
+          "y": 272,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "dir",
+              "type": "string",
+              "value": "w"
+            }
+          ]
+        }
+      ],
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "nextobjectid": 109
+}

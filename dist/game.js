@@ -185,6 +185,7 @@ function renderUI() {
   if(screen==='dialogue')html=`<button class="dialogue" data-act="dialogue">${dialogue.name==='Gandalf'?'<img alt="" src="./assets/gandalf.webp">':''}<span><strong>${dialogue.name}</strong>${dialogue.lines[dialogue.index]}</span><span class="next">E ▾</span></button>`;
   if(screen==='bag')html=bagUI();
   if(screen==='map')html=atlasUI();
+  if(screen==='encounter')html='<div class="encounter-wipe" aria-hidden="true"></div>';
   if(screen==='battle')html=battleUI();
   $('overlay').innerHTML=html;
   if(screen==='title')$('overlay').querySelector('[data-act=continue]').disabled=!stored;
@@ -322,7 +323,12 @@ function startFight(enemy) {
   const hp=foes[enemy][1];
   held.clear();queued=null;
   battle={enemy,hp,max:hp,log:'¡'+foes[enemy][0]+' bloquea el sendero!',menu:'main',busy:false,end:null,start:performance.now()};
-  switchScreen('battle');
+  switchScreen('encounter');
+  const duel=battle;
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
+  setTimeout(()=>{
+    if(screen==='encounter'&&battle===duel)switchScreen('battle');
+  },reduced?100:440);
 }
 function heal(key) {
   if(state[key]<=0||state.hp>=maxHp)return false;
@@ -408,7 +414,7 @@ $('full').addEventListener('click',async ()=>{
 function movementKey(key){return key.length===1?key.toLowerCase():key;}
 function press(key,repeating=false) {
   key=movementKey(key);
-  if(warp||screen==='loading')return;
+  if(warp||screen==='loading'||screen==='encounter')return;
   if(Object.hasOwn(dirs,key)){
     if(screen==='world'&&!repeating){
       held.add(key);queued=key;
@@ -621,7 +627,14 @@ function oval(x,y,rx,ry,color) {
 }
 function drawBattle(now) {
   const map=maps[state.map];
-  draw(map.id,0,0,VIEW.w,VIEW.h);
+  const view=targetCamera(position(now));
+  const bounds={...view,right:view.x+VIEW.w/ZOOM,bottom:view.y+VIEW.h/ZOOM};
+  const atlas=image('world-atlas');
+  ctx.save();
+  ctx.scale(ZOOM,ZOOM);ctx.translate(-Math.round(view.x),-Math.round(view.y));
+  paintGround(ctx,map,TILE,now,bounds,atlas);
+  sceneProps(ctx,map,TILE,bounds,atlas).sort((a,b)=>a.y-b.y).forEach(prop=>prop.paint());
+  ctx.restore();
   const g=ctx.createLinearGradient(0,0,0,VIEW.h);
   g.addColorStop(0,'#1f2c2459');g.addColorStop(1,'#111a14ef');
   ctx.fillStyle=g;ctx.fillRect(0,0,VIEW.w,VIEW.h);

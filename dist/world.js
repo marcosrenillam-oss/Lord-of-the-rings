@@ -1,5 +1,6 @@
 import {ground, sites} from './terrain.js';
-import {buildShire, buildInterior, buildRegion} from './levels.js';
+import {buildRegion} from './levels.js';
+import {tiledLevels} from './tiled-levels.js';
 
 export const TILE = 32;
 export const VIEW = { w: 576, h: 324 };
@@ -70,31 +71,8 @@ function make(id,w,h,spans,spawn,people=[],doors={}) {
   return {id,w,h,blocked:floor(spans,w,h),spawn,people,doors};
 }
 const gate=(kind,name,target,dir)=>({kind,name,target,dir});
-const room=(name,target,dir)=>gate('door',name,target,dir);
 const road=(name,target,dir,requires)=>({...gate('road',name,target,dir),requires});
-const shire=buildShire([
-  {x:15,y:9,name:'Sam',look:'sam',face:0,walk:[[15,9],[15,10],[14,10],[14,9]]},
-  {x:26,y:12,name:'Rosita',look:'rosie',face:2,walk:[[26,12],[25,12],[25,13],[26,13]]},
-  {x:18,y:16,name:'Merry',look:'pippin',face:0,walk:[[18,16],[19,16],[19,17],[18,17]]},
-  {x:23,y:22,name:'Molinero',look:'smith',face:1}
-],{
-  '17,6':room('Bolsón Cerrado',['bag-end',9,9,'w'],'w'),
-  '7,14':room('El Dragón Verde',['green-dragon',9,9,'w'],'w'),
-  '37,11':road('Bree',['bree',...sites.bree[0],'w'],'d','shire')
-});
-const bag=buildInterior('bag-end',[
-  {x:11,y:5,name:'Gandalf',look:'gandalf',face:0},
-  {x:14,y:7,name:'Escritorio'}
-],{
-  '9,10':room('Hobbiton',['shire',17,7,'s'],'s')
-});
-const inn=buildInterior('green-dragon',[
-  {x:10,y:6,name:'Posadera',look:'keeper',face:0},
-  {x:5,y:8,name:'Pippin',look:'pippin',face:3}
-],{
-  '9,10':room('Hobbiton',['shire',7,15,'s'],'s')
-});
-export const maps={shire,'bag-end':bag,'green-dragon':inn};
+export const maps=structuredClone(tiledLevels);
 
 function outward(from,to) {
   const dx=to[0]-from[0],dy=to[1]-from[1];

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:maps": "node tools/build-maps.mjs",
     "dev": "node tools/serve.mjs",
     "start": "node tools/serve.mjs",
     "test": "node --test"

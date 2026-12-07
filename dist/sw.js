@@ -1,7 +1,7 @@
 const prefix='chronicles-';
-const cacheName=prefix+'v3';
+const cacheName=prefix+'v4';
 const shell=[
-  './','./index.html','./style.css','./game.js','./world.js','./terrain.js','./levels.js','./scene.js','./scenery.js','./world-art.js','./install.js','./manifest.webmanifest',
+  './','./index.html','./style.css','./game.js','./world.js','./tiled-levels.js','./terrain.js','./levels.js','./scene.js','./scenery.js','./world-art.js','./install.js','./manifest.webmanifest',
   ...['title','travel-parchment','hero','hero-female','residents','world-atlas','gandalf','gandalf-world','icon','atlas','foes','patrols'].map(name=>'./assets/'+name+'.webp'),
   './assets/app-192.png','./assets/app-512.png'
 ];

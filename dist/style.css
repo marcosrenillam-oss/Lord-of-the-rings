@@ -79,3 +79,9 @@ kbd,.key{font:700 .85em var(--mono);color:var(--ink);background:#263229;border:1
 .loading-panel progress::-webkit-progress-value{background:var(--gold)}
 .loading-panel progress::-moz-progress-bar{background:var(--gold)}
 @media(max-width:650px){.hero-cards{margin:.44em 0}.selection{width:82%}}
+.encounter-wipe{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.encounter-wipe::before,.encounter-wipe::after{content:'';position:absolute;inset:0;background:#131c16;animation:encounter-shutter 440ms cubic-bezier(.15,.83,.5,1) both}
+.encounter-wipe::before{clip-path:polygon(0 0,100% 0,0 100%);--wipe:-100%}
+.encounter-wipe::after{clip-path:polygon(100% 0,100% 100%,0 100%);--wipe:100%}
+@keyframes encounter-shutter{from{transform:translateX(var(--wipe))}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.encounter-wipe::before,.encounter-wipe::after{animation-duration:100ms}}

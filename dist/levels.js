@@ -1,6 +1,5 @@
 const hard=new Set(['water','lava','void','rockwall','brickwall','hedge','cliff']);
 const land={
-  shire:['grass','dirt','water','hedge'],
   bree:['grass','cobble','water','hedge'],
   rivendell:['grass','ivory','water','cliff'],
   caradhras:['snow','snowpath','void','cliff'],
@@ -49,11 +48,6 @@ export function noise(x,y,salt=0) {
   return ((n^(n>>>16))>>>0)/4294967296;
 }
 
-function plot(map,x,y,w,h,kind){
-  for(let dy=0;dy<h;dy++)for(let dx=0;dx<w;dx++){
-    if(map.cells[y+dy]?.[x+dx]!==undefined)map.cells[y+dy][x+dx]=kind;
-  }
-}
 function prop(map,x,y,art,{w=1,h=1,scale=1,tint='',offset=0,solid=true}={}){
   const left=x-Math.floor((w-1)/2);
   if(solid){
@@ -67,64 +61,6 @@ function prop(map,x,y,art,{w=1,h=1,scale=1,tint='',offset=0,solid=true}={}){
 function finish(map) {
   map.blocked=map.cells.map((row,y)=>row.map((tile,x)=>hard.has(tile)||map.occupied[y][x]));
   return map;
-}
-
-export function buildShire(people,doors) {
-  const w=38,h=26;
-  const map={id:'shire',w,h,spawn:[17,8,'w'],people,doors,
-    cells:Array.from({length:h},()=>Array(w).fill('grass')),
-    occupied:Array.from({length:h},()=>Array(w).fill(false)),props:[]};
-  const banks=[28,28,29,30,30,30,31,31,32,32,32,32,32,31,31,31,30,29,29,28,28,27,27,26,26,26];
-  for(let y=0;y<h;y++){
-    plot(map,banks[y],y,3,1,'water');
-    if(y<2||y>=h-2)plot(map,0,y,w,1,'hedge');
-    plot(map,0,y,1,1,'hedge');plot(map,w-1,y,1,1,'hedge');
-  }
-  plot(map,2,11,30,2,'dirt');plot(map,35,11,3,2,'dirt');plot(map,32,11,3,2,'bridge');
-  plot(map,17,6,2,5,'dirt');plot(map,7,12,2,4,'dirt');
-  plot(map,17,12,2,6,'dirt');plot(map,14,16,10,3,'dirt');
-  plot(map,20,18,2,4,'dirt');plot(map,21,21,7,1,'dirt');
-  plot(map,6,4,4,2,'sand');plot(map,35,5,2,4,'dirt');
-  plot(map,4,20,9,3,'farm');plot(map,24,17,4,3,'farm');
-  for(const [x,y,art,opts] of [
-    [17,6,'hobbit',{w:7,h:2,scale:1.02}],
-    [7,14,'tavern',{w:5,h:2,scale:.82}],
-    [8,6,'hobbit',{w:5,h:2,tint:'gold',scale:.74}],
-    [24,8,'hobbit',{w:5,h:2,tint:'blue',scale:.78}],
-    [25,21,'mill',{w:5,h:2,scale:.87}],
-    [20,15,'partyTree',{w:1,scale:1.28}],
-    [13,8,'well',{}],[4,10,'lamp',{scale:.65}],[14,10,'lamp',{scale:.65}],[27,10,'sign',{}],
-    [36,10,'sign',{}],[5,18,'crate',{}],[9,17,'hay',{}],
-    [16,17,'bench',{}],[22,17,'bench',{}],[26,18,'pumpkin',{}],[9,22,'pumpkin',{}],
-    [20,19,'lamp',{scale:.68}],[35,8,'willow',{scale:1.12}]
-  ])prop(map,x,y,art,opts);
-  for(const [x,y] of [[3,5],[4,6],[12,4],[12,5],[21,4],[23,4],[27,5],[3,15],[3,16],[11,14],[12,15],[29,14],[27,15],[36,19],[36,20],[14,22],[16,23],[3,23],[24,23],[35,4],[36,4],[25,15],[22,21],[14,6],[4,8],[27,8],[8,9]]) {
-    prop(map,x,y,'tree',{scale:.8+noise(x,y)*.35});
-  }
-  for(const [x,y] of [[4,19],[5,19],[6,19],[7,19],[10,19],[11,19],[12,19],[4,23],[5,23],[6,23],[7,23],[8,23],[9,23],[10,23],[11,23],[12,23],[13,22],[13,21],[13,20],[13,19],[23,17],[24,16],[25,16],[26,16],[27,16]])prop(map,x,y,'fence');
-  for(const [x,y] of [[10,8],[11,8],[15,7],[20,7],[21,7],[18,9],[21,14],[23,14],[12,16],[10,17],[5,8],[22,5],[31,8],[34,14],[4,15],[8,18],[18,21],[27,22]])prop(map,x,y,'flower',{solid:false,scale:.7+noise(x,y)*.28});
-  for(const [x,y] of [[14,5],[20,5],[28,8],[5,14],[4,14],[10,15],[12,17],[22,18],[35,16],[34,6],[19,22]])prop(map,x,y,'bush',{scale:.8});
-  return finish(map);
-}
-
-export function buildInterior(id,people,doors) {
-  const w=18,h=12,inn=id==='green-dragon';
-  const map={id,w,h,spawn:[9,9,'w'],people,doors,props:[],
-    cells:Array.from({length:h},()=>Array(w).fill('void')),
-    occupied:Array.from({length:h},()=>Array(w).fill(false))};
-  plot(map,2,2,14,9,'wood');plot(map,2,2,14,2,'brickwall');
-  plot(map,2,3,1,8,'brickwall');plot(map,15,3,1,8,'brickwall');
-  plot(map,2,10,14,1,'brickwall');plot(map,9,10,1,1,'threshold');
-  plot(map,inn?6:5,5,inn?8:7,3,inn?'greenrug':'rug');
-  for(const [x,y,art,opts] of (inn?[
-    [11,5,'counter',{w:5,scale:1.2}],[5,7,'table',{w:2}],[12,8,'table',{w:2}],
-    [5,4,'fireplace',{}],[14,4,'shelf',{}],[3,9,'crate',{}],[14,9,'stool',{}]
-  ]:[
-    [9,4,'fireplace',{}],[4,5,'bed',{h:2}],[8,6,'table',{w:2}],[13,4,'shelf',{}],
-    [14,7,'desk',{}],[4,9,'bench',{}],[13,9,'plant',{}],[5,4,'shelf',{}]
-  ]))prop(map,x,y,art,opts);
-  prop(map,9,10,'doorframe',{offset:7,solid:false});
-  return finish(map);
 }
 
 const surfaceWalk=new Set(['grass','drygrass','autumn','bog','snow','sand','ash','slate']);
