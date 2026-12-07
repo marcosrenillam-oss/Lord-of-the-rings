@@ -1,8 +1,8 @@
 const prefix='chronicles-';
-const cacheName=prefix+'v2';
+const cacheName=prefix+'v3';
 const shell=[
-  './','./index.html','./style.css','./game.js','./world.js','./terrain.js','./install.js','./manifest.webmanifest',
-  ...['title','travel-parchment','hero','hero-female','residents','gandalf','gandalf-world','shire','bag-end','green-dragon','icon','atlas','foes','patrols'].map(name=>'./assets/'+name+'.webp'),
+  './','./index.html','./style.css','./game.js','./world.js','./terrain.js','./levels.js','./scene.js','./scenery.js','./world-art.js','./install.js','./manifest.webmanifest',
+  ...['title','travel-parchment','hero','hero-female','residents','world-atlas','gandalf','gandalf-world','icon','atlas','foes','patrols'].map(name=>'./assets/'+name+'.webp'),
   './assets/app-192.png','./assets/app-512.png'
 ];
 self.addEventListener('install',event=>{

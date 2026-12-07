@@ -1,3 +1,4 @@
+import {paintGround, sceneProps, floorShadow} from './scene.js';
 import {TILE, VIEW, ZOOM, dirs, chapters, branches, regions, feats, foes, maps, parent, region, areaName, canWalk, openGround, portalAt} from './world.js';
 
 const $ = id => document.getElementById(id);
@@ -18,7 +19,7 @@ function draw(id,...args) {
   const img=image(id);
   if(img.complete&&img.naturalWidth) ctx.drawImage(img,...args);
 }
-const journeyFiles=['travel-parchment','title','hero','hero-female','residents','shire','bag-end','green-dragon','gandalf-world','gandalf','patrols','foes'];
+const journeyFiles=['travel-parchment','title','hero','hero-female','residents','world-atlas','gandalf-world','gandalf','patrols','foes'];
 image('travel-parchment');
 function ready(id) {
   const img=image(id);
@@ -52,14 +53,14 @@ const held = new Set();
 const adventurers={frodo:{name:'Frodo',art:'hero',type:'Hobbit'},mara:{name:'Mara',art:'hero-female',type:'Hobbit'}};
 const hero=()=>adventurers[state.hero]??adventurers.frodo;
 function fresh() {
-  return {hero:'frodo',map:'shire',x:16,y:5,dir:'w',hp:maxHp,supplies:3,tonics:1,coins:0,met:false,table:false,completed:[],visited:['shire'],weapon:0,cloak:false,healed:false,turns:0};
+  return {hero:'frodo',map:'shire',x:maps.shire.spawn[0],y:maps.shire.spawn[1],dir:maps.shire.spawn[2],hp:maxHp,supplies:3,tonics:1,coins:0,met:false,table:false,completed:[],visited:['shire'],weapon:0,cloak:false,healed:false,turns:0};
 }
 function load() {
   try {
     const data=JSON.parse(localStorage.getItem(slots));
     if(!data||!Object.hasOwn(maps,data.map)||!Array.isArray(data.completed)||!Array.isArray(data.visited)||!Object.hasOwn(dirs,data.dir)) return null;
     const migrated={...fresh(),...data};
-    if(data.terrainVersion!==2||!openGround(data.map,data.x,data.y)){
+    if(data.terrainVersion!==3||!openGround(data.map,data.x,data.y)){
       const [x,y,dir]=maps[data.map].spawn;
       Object.assign(migrated,{x,y,dir});
     }
@@ -68,7 +69,7 @@ function load() {
 }
 function save() {
   try {
-    state.terrainVersion=2;
+    state.terrainVersion=3;
     localStorage.setItem(slots,JSON.stringify(state));
     stored=structuredClone(state);
     $('status').textContent='Partida guardada';
@@ -199,7 +200,7 @@ async function prepare(title,ids,minTime=580) {
   ]);
 }
 async function begin(data) {
-  await prepare('Tu viaje comienza', [data.map, 'hero', 'hero-female', 'residents']);
+  await prepare('Tu viaje comienza', ['hero', 'hero-female', 'residents', 'world-atlas', 'gandalf-world']);
   state=data;step=null;warp=null;held.clear();
   $('fade').classList.remove('fading');
   snapCamera();
@@ -235,6 +236,7 @@ function interact() {
   if(!p)return;
   if(p.gate){transition(p.gate.target);return;}
   if(p.enemy!=null){startFight(p.enemy);return;}
+  if(p.look)p.face=[1,0,3,2][dirs[state.dir][2]];
   if(p.name==='Gandalf'){
     if(state.met){converse(p.name,['Sigue el camino hacia el puente oriental. En Bree encontrarás refugio.']);return;}
     converse(p.name,[
@@ -296,11 +298,11 @@ function transition(target) {
 function place([map,x,y,dir]) {
   Object.assign(state,{map,x,y,dir});
   if(!state.visited.includes(parent(map)))state.visited.push(parent(map));
-  image(map);snapCamera();updateHud();save();
+  snapCamera();updateHud();save();
 }
 async function enterRegion(target){
   const [map]=target;
-  await prepare('Camino a '+region(map)[1],['travel-parchment',map],720);
+  await prepare('Camino a '+region(map)[1],['travel-parchment','residents'],720);
   place(target);switchScreen('world');
 }
 function updateWarp(now) {
@@ -468,6 +470,31 @@ function patrol(map,t=clock) {
 function occupies(foe,x,y) {
   return foe&&(foe.x===x&&foe.y===y||foe.tx===x&&foe.ty===y);
 }
+function updateResidents(map,now) {
+  for(const person of map.people){
+    if(!person.walk)continue;
+    if(person.step){
+      if(now<person.step.start+320)continue;
+      person.step=null;
+      person.nextStep=now+2200+person.x%3*330;
+      continue;
+    }
+    person.nextStep??=now+2800+person.x%5*250;
+    if(now<person.nextStep)continue;
+    const target=((person.walkIndex??0)+1)%person.walk.length;
+    const [x,y]=person.walk[target];
+    const approaching=state.x===x&&state.y===y||step?.x===x&&step?.y===y;
+    if(approaching||!canWalk(map,x,y)||map.doors[x+','+y]){
+      person.nextStep=now+1100;continue;
+    }
+    person.face=x>person.x?3:x<person.x?2:y>person.y?0:1;
+    person.step={x:person.x,y:person.y,start:now};
+    Object.assign(person,{x,y,walkIndex:target});
+  }
+}
+function residentBlocks(map,x,y){
+  return map.people.some(p=>p.step?.x===x&&p.step?.y===y);
+}
 function move(dir,now) {
   queued=null;
   state.dir=dir;
@@ -483,7 +510,7 @@ function move(dir,now) {
     }
     return;
   }
-  if(!canWalk(map,x,y)||map.doors[x+','+y])return;
+  if(!canWalk(map,x,y)||residentBlocks(map,x,y)||map.doors[x+','+y])return;
   const foe=patrol(map);
   if(occupies(foe,x,y)){startFight(foe.id);return;}
   motion++;
@@ -492,6 +519,7 @@ function move(dir,now) {
 function update(now) {
   if(warp){updateWarp(now);return;}
   if(screen!=='world')return;
+  updateResidents(maps[state.map],now);
   if(step&&now-step.start<step.delay)return;
   if(step){
     state.x=step.x;state.y=step.y;step=null;
@@ -535,16 +563,6 @@ function paintGate(x,y,gate) {
   ctx.restore();
 }
 const cast=['sam','rosie','pippin','keeper','elf','lady','ranger','guard','smith'];
-function shireAmbience(now) {
-  for(const [x,y,phase] of [[535,5,0],[775,128,240],[860,330,480]]){
-    for(let i=0;i<4;i++){
-      const drift=((now+phase+i*290)%1160)/1160;
-      ctx.fillStyle=`rgba(236,232,206,${(1-drift)*.31})`;
-      const size=2+Math.floor(drift*4);
-      ctx.fillRect(x+Math.floor(drift*12)+i%2,y-Math.floor(drift*19),size,size);
-    }
-  }
-}
 function pin(x,y,now) {
   const offset=Math.floor(Math.sin(now/190)*2);
   ctx.fillStyle='#231b13';ctx.fillRect(x-4,y+offset-3,8,7);
@@ -558,38 +576,42 @@ function drawWorld(now,dt) {
   ctx.save();
   ctx.scale(ZOOM,ZOOM);
   ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
-  // The interiors have ten 32 px rows and a 4 px floor border.
-  draw(map.id,0,0,map.w*TILE,Math.max(map.h*TILE,VIEW.h));
-  if(map.id==='shire')shireAmbience(now);
+  const bounds={x:cam.x,y:cam.y,right:cam.x+VIEW.w/ZOOM,bottom:cam.y+VIEW.h/ZOOM};
+  const atlas=image('world-atlas');
+  paintGround(ctx,map,TILE,now,bounds,atlas);
   for(const [key,gate] of Object.entries(map.doors)){
     const [x,y]=key.split(',').map(Number);
     paintGate(x,y,gate);
   }
-  const actors=[];
+  const actors=sceneProps(ctx,map,TILE,bounds,atlas);
   for(const person of map.people) {
-    const x=person.x*TILE+16,y=person.y*TILE+17;
+    const part=person.step?Math.min(1,Math.max(0,(now-person.step.start)/320)):1;
+    const x=((person.step?.x??person.x)*(1-part)+person.x*part)*TILE+16;
+    const y=((person.step?.y??person.y)*(1-part)+person.y*part)*TILE+17;
+    const bob=person.step?Math.round(Math.sin(part*Math.PI*2)*1.5):0;
     if(person.name==='Escritorio')continue;
     actors.push({y,paint(){
+      floorShadow(ctx,x,y,8);
       if(person.name==='Gandalf'){
-        sprite('gandalf-world',0,0,48,x,y,.94);
+        sprite('gandalf-world',0,0,48,x,y,.79);
       }else if(person.rest){
         ctx.fillStyle='#353d3c';ctx.fillRect(x-7,y-16,14,16);
         ctx.fillStyle='#858f7f';ctx.fillRect(x-5,y-17,10,9);
         ctx.fillStyle='#cab783';ctx.fillRect(x-2,y-14,4,4);
-      }else if(cast.includes(person.look))sprite('residents',cast.indexOf(person.look),person.face,48,x,y,.86);
-      if(person.name==='Gandalf'&&!state.met||person.region&&!state.completed.includes(person.region))pin(x,y-48,now);
+      }else if(cast.includes(person.look))sprite('residents',cast.indexOf(person.look),person.face,48,x,y+bob,.72);
+      if(person.name==='Gandalf'&&!state.met||person.region&&!state.completed.includes(person.region))pin(x,y-38,now);
     }});
   }
   const foe=patrol(map,now);
   if(foe){
     const x=(foe.x+(foe.tx-foe.x)*foe.progress)*TILE+16;
     const y=(foe.y+(foe.ty-foe.y)*foe.progress)*TILE+17;
-    actors.push({y,paint:()=>sprite('patrols',foe.id,foe.dir,40,x,y,1.05)});
+    actors.push({y,paint(){floorShadow(ctx,x,y,8);sprite('patrols',foe.id,foe.dir,40,x,y,.93);}});
   }
   actors.push({y:p.y,paint(){
-    ctx.fillStyle='#17211570';ctx.fillRect(Math.round(p.x-9),Math.round(p.y-4),18,5);
+    floorShadow(ctx,p.x,p.y,8);
     const frame=step?(Math.floor((now-step.start)/43)%2===0?1+motion%2:0):0;
-    sprite(hero().art,frame,dirs[state.dir][2],48,p.x,p.y,.91);
+    sprite(hero().art,frame,dirs[state.dir][2],48,p.x,p.y,.74);
   }});
   actors.sort((a,b)=>a.y-b.y).forEach(actor=>actor.paint());
   ctx.restore();

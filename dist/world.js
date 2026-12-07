@@ -1,4 +1,5 @@
 import {ground, sites} from './terrain.js';
+import {buildShire, buildInterior, buildRegion} from './levels.js';
 
 export const TILE = 32;
 export const VIEW = { w: 576, h: 324 };
@@ -71,31 +72,27 @@ function make(id,w,h,spans,spawn,people=[],doors={}) {
 const gate=(kind,name,target,dir)=>({kind,name,target,dir});
 const room=(name,target,dir)=>gate('door',name,target,dir);
 const road=(name,target,dir,requires)=>({...gate('road',name,target,dir),requires});
-const shire=make('shire',30,20,ground.shire,[16,5,'w'],[
-  {x:18,y:6,name:'Sam',look:'sam',face:0},
-  {x:23,y:6,name:'Rosita',look:'rosie',face:0},
-  {x:13,y:10,name:'Merry',look:'pippin',face:0},
-  {x:20,y:18,name:'Molinero',look:'smith',face:1}
+const shire=buildShire([
+  {x:15,y:9,name:'Sam',look:'sam',face:0,walk:[[15,9],[15,10],[14,10],[14,9]]},
+  {x:26,y:12,name:'Rosita',look:'rosie',face:2,walk:[[26,12],[25,12],[25,13],[26,13]]},
+  {x:18,y:16,name:'Merry',look:'pippin',face:0,walk:[[18,16],[19,16],[19,17],[18,17]]},
+  {x:23,y:22,name:'Molinero',look:'smith',face:1}
 ],{
-  '16,2':room('Bolsón Cerrado',['bag-end',8,7,'w'],'w'),
-  '20,16':room('El Dragón Verde',['green-dragon',8,7,'w'],'w'),
-  '29,8':road('Bree',['bree',...sites.bree[0],'w'],'d','shire')
+  '17,6':room('Bolsón Cerrado',['bag-end',9,9,'w'],'w'),
+  '7,14':room('El Dragón Verde',['green-dragon',9,9,'w'],'w'),
+  '37,11':road('Bree',['bree',...sites.bree[0],'w'],'d','shire')
 });
-const bag=make('bag-end',18,10,[
-  '3:5-12','4:5-7 10-13','5:6-7 10-13','6:5-7 10-14','7:4-14'
-],[8,7,'w'],[
+const bag=buildInterior('bag-end',[
   {x:11,y:5,name:'Gandalf',look:'gandalf',face:0},
-  {x:9,y:5,name:'Escritorio'}
+  {x:14,y:7,name:'Escritorio'}
 ],{
-  '8,8':room('Hobbiton',['shire',16,3,'s'],'s')
+  '9,10':room('Hobbiton',['shire',17,7,'s'],'s')
 });
-const inn=make('green-dragon',18,10,[
-  '4:3-15','5:6-11','6:3-5 6-12 14-15','7:6-12'
-],[8,7,'w'],[
-  {x:11,y:4,name:'Posadera',look:'keeper',face:0},
-  {x:4,y:6,name:'Pippin',look:'pippin',face:3}
+const inn=buildInterior('green-dragon',[
+  {x:10,y:6,name:'Posadera',look:'keeper',face:0},
+  {x:5,y:8,name:'Pippin',look:'pippin',face:3}
 ],{
-  '8,8':room('Hobbiton',['shire',20,17,'s'],'s')
+  '9,10':room('Hobbiton',['shire',7,15,'s'],'s')
 });
 export const maps={shire,'bag-end':bag,'green-dragon':inn};
 
@@ -111,7 +108,7 @@ for (const [i,r] of regions.entries()) {
   const cameFrom=i<chapters.length?chapters[i-1][0]:r[9];
   const next=chapters[i+1]?.[0];
   const backSite=sites[cameFrom];
-  const back=backSite?[cameFrom,...backSite[0],'w']:['shire',28,8,'a'];
+  const back=backSite?[cameFrom,...backSite[0],'w']:['shire',36,11,'a'];
   const map=make(id,28,16,ground[id],[...arrival,'w'],[
     {x,y,name:person,look,face:0,rest:look==='stone',region:name===person?id:null}
   ],{
@@ -148,6 +145,8 @@ for(const [id,,,,,,,,,anchor] of branches){
   const entry=branch.doors[sites[id][1].join(',')];
   entry.target=[anchor,...approach,dir];
 }
+
+for(const [id,map] of Object.entries(maps))if(!map.cells)buildRegion(map);
 
 export function openGround(id,x,y){
   const map=maps[id];

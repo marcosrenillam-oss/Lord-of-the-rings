@@ -42,3 +42,5 @@ Recortes y referencias de las imágenes aportadas por Marcos. Los nombres de los
 
 - `dist/assets/hero-female.webp` y `dist/assets/residents.webp` — variantes de vestuario y silueta dibujadas a partir de la hoja de sprites del protagonista.
 - `dist/assets/app-192.png` y `dist/assets/app-512.png` — tamaños de instalación creados a partir del icono original.
+
+- `dist/assets/world-atlas.webp` — casas, vegetación, molino y muestras de terreno recortados de las referencias originales. Las posiciones se guardan en `dist/world-art.js`.
